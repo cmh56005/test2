@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PG-SGA 癌症病人整體營養評估系統</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- 引入 Chart.js 進行數據視覺化 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 引入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        display: ['"Poppins"', '"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 活潑漸層背景與玻璃擬態效果 */
+        body {
+            background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 25%, #A1C4FD 60%, #C2E9FB 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px -5px rgba(31, 38, 135, 0.1);
+        }
+
+        .glass-header {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.92), rgba(255, 142, 83, 0.92));
+            backdrop-filter: blur(12px);
+        }
+
+        /* 自訂核取方塊與單選按鈕樣式 */
+        .custom-option input:checked + div {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.35);
+        }
+
+        .custom-option-blue input:checked + div {
+            background: linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(79, 172, 254, 0.35);
+        }
+
+        .custom-option-purple input:checked + div {
+            background: linear-gradient(135deg, #A18CD1 0%, #FBC2EB 100%);
+            color: #2d1b4e;
+            font-weight: 700;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(161, 140, 209, 0.35);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 107, 107, 0.5);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-24">
+
+    <!-- 頂部導覽與標題區 -->
+    <header class="glass-header text-white sticky top-0 z-40 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2.5 rounded-2xl backdrop-blur-sm animate-bounce">
+                    <i data-lucide="heart-pulse" class="w-7 h-7 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-black tracking-wide font-display flex items-center gap-2">
+                        PG-SGA 癌症病人整體營養評估
+                        <span class="hidden sm:inline-block text-xs bg-white/25 px-2.5 py-1 rounded-full font-medium">雲端同步版</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-white/90">Scored Patient-Generated Subjective Global Assessment</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Google 試算表設定按鈕 -->
+                <button type="button" onclick="toggleGasModal()" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-md flex items-center gap-1.5 transition-all">
+                    <i data-lucide="cloud-cog" class="w-4 h-4"></i>
+                    <span id="gas-status-text">設定試算表連結</span>
+                </button>
+
+                <!-- 評估階段切換 -->
+                <div class="flex items-center gap-1.5 bg-black/15 p-1.5 rounded-2xl">
+                    <button type="button" onclick="setStage('inpatient')" id="btn-inpatient" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-rose-500 shadow transition-all">
+                        🏥 住院期間 (T1-T2)
+                    </button>
+                    <button type="button" onclick="setStage('outpatient')" id="btn-outpatient" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-white/10 transition-all">
+                        🏡 出院追蹤 (T3-T5)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Google Apps Script 網址設定彈窗 -->
+    <div id="gas-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-black text-slate-800 flex items-center gap-2">
+                    <i data-lucide="sheet" class="w-6 h-6 text-emerald-500"></i>
+                    連結 Google 試算表 (Apps Script)
+                </h3>
+                <button type="button" onclick="toggleGasModal()" class="text-slate-400 hover:text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                請將 Google Apps Script 部署為「網頁應用程式」後產生的 <strong>Web App URL</strong>（結尾為 <code class="bg-slate-100 px-1 rounded text-rose-600">/exec</code>）貼在下方，設定後網頁會自動記憶於此瀏覽器中。
+            </p>
+            <div class="mb-4">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Apps Script 網頁應用程式網址：</label>
+                <input type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/xxxxxx/exec" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-xs">
+            </div>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="toggleGasModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">取消</button>
+                <button type="button" onclick="saveGasUrl()" class="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow">儲存並啟用同步</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主內容區 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+
+        <!-- 0. 病患基本資料與追蹤紀錄卡片 -->
+        <section class="glass-card rounded-3xl p-6 transition-all hover:shadow-xl">
+            <div class="flex items-center justify-between mb-4 border-b border-slate-200/70 pb-3">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-sm">
+                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                    </span>
+                    病患基本資料與追蹤時程
+                </h2>
+                <button type="button" onclick="resetForm()" class="text-xs sm:text-sm text-slate-500 hover:text-rose-500 flex items-center gap-1 bg-slate-100 hover:bg-rose-50 px-3 py-1.5 rounded-xl transition-colors">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> 重置表單
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">病歷號</label>
+                    <input type="text" id="p-id" placeholder="例：12345678" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-200 outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">姓名</label>
+                    <input type="text" id="p-name" placeholder="請輸入病患姓名" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-200 outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">癌別診斷</label>
+                    <input type="text" id="p-cancer" placeholder="例：大腸直腸癌 / 乳癌" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-200 outline-none transition-all">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">性別</label>
+                        <select id="p-gender" class="w-full px-3 py-2 rounded-xl bg-white/80 border border-slate-200 focus:border-rose-400 outline-none">
+                            <option value="男">男</option>
+                            <option value="女">女</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 mb-1">年齡 (歲)</label>
+                        <input type="number" id="p-age" min="0" max="120" placeholder="歲" onchange="checkAgeBonus()" class="w-full px-3 py-2 rounded-xl bg-white/80 border border-slate-200 focus:border-rose-400 outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 住院期間日期 (T1/T2) -->
+            <div id="stage-inpatient-fields" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4 pt-4 border-t border-dashed border-slate-200">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">出生日期</label>
+                    <input type="date" id="p-dob" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 focus:border-rose-400 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">入院日期 (T1)</label>
+                    <input type="date" id="p-admit" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 focus:border-rose-400 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">出院日期 (T2)</label>
+                    <input type="date" id="p-discharge" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 focus:border-rose-400 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 mb-1">評估時間點</label>
+                    <select id="p-timepoint" class="w-full px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-bold outline-none text-sm">
+                        <option value="T1 (入院評估)">T1 (入院評估)</option>
+                        <option value="T2 (出院前評估)">T2 (出院前評估)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 出院後門診追蹤日期 (T3-T5) -->
+            <div id="stage-outpatient-fields" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4 pt-4 border-t border-dashed border-slate-200">
+                <div>
+                    <label class="block text-xs font-bold text-indigo-600 mb-1">門診追蹤 1個月 (T3)</label>
+                    <input type="date" id="p-t3" class="w-full px-3.5 py-2 rounded-xl bg-indigo-50/50 border border-indigo-200 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-indigo-600 mb-1">門診追蹤 2-3個月 (T4)</label>
+                    <input type="date" id="p-t4" class="w-full px-3.5 py-2 rounded-xl bg-indigo-50/50 border border-indigo-200 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-indigo-600 mb-1">門診追蹤 2-3個月 (T5)</label>
+                    <input type="date" id="p-t5" class="w-full px-3.5 py-2 rounded-xl bg-indigo-50/50 border border-indigo-200 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-indigo-600 mb-1">目前評估時間點</label>
+                    <select id="p-out-timepoint" class="w-full px-3.5 py-2 rounded-xl bg-indigo-100 border border-indigo-300 text-indigo-800 font-bold outline-none text-sm">
+                        <option value="T3 (出院後1個月)">T3 (出院後1個月)</option>
+                        <option value="T4 (出院後2-3個月)">T4 (出院後2-3個月)</option>
+                        <option value="T5 (後續追蹤)">T5 (後續追蹤)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 達建議量% 紀錄區 -->
+            <div class="mt-4 bg-gradient-to-r from-orange-50 to-amber-50 p-3.5 rounded-2xl border border-orange-100 flex flex-wrap items-center gap-4">
+                <span class="text-xs font-bold text-orange-700 flex items-center gap-1">
+                    <i data-lucide="flame" class="w-4 h-4"></i> 營養攝取達建議量 %：
+                </span>
+                <div class="flex items-center gap-2 text-xs">
+                    <span class="font-semibold text-slate-600">熱量達成率：</span>
+                    <input type="number" id="cal-pct" min="0" max="200" placeholder="%" class="w-20 px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-center font-bold text-orange-600">
+                    <span>%</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                    <span class="font-semibold text-slate-600">蛋白質達成率：</span>
+                    <input type="number" id="pro-pct" min="0" max="200" placeholder="%" class="w-20 px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-center font-bold text-orange-600">
+                    <span>%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 主要評估網格 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- 左欄 (7/12)：A. 病患自評項目 (A1 ~ A4) -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- A1. 體重變化 -->
+                <section class="glass-card rounded-3xl p-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gradient-to-bl from-rose-500 to-orange-400 text-white px-4 py-1.5 rounded-bl-2xl font-display font-bold text-sm shadow">
+                        A1 得分：<span id="score-a1" class="text-lg">0</span> 分
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
+                        <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center font-black">A1</span>
+                        體重變化 (Weight Change)
+                    </h3>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                        <div class="bg-white/70 p-3 rounded-2xl border border-slate-100">
+                            <label class="block text-xs font-bold text-slate-500 mb-1">身高 (cm)</label>
+                            <input type="number" id="w-height" step="0.1" placeholder="cm" oninput="calcWeight()" class="w-full text-base font-bold text-slate-800 bg-transparent border-b border-slate-300 focus:border-rose-500 outline-none">
+                        </div>
+                        <div class="bg-rose-50/70 p-3 rounded-2xl border border-rose-100">
+                            <label class="block text-xs font-bold text-rose-600 mb-1">目前體重 (kg)</label>
+                            <input type="number" id="w-current" step="0.1" placeholder="kg" oninput="calcWeight()" class="w-full text-base font-bold text-rose-700 bg-transparent border-b border-rose-300 focus:border-rose-500 outline-none">
+                        </div>
+                        <div class="bg-white/70 p-3 rounded-2xl border border-slate-100">
+                            <label class="block text-xs font-bold text-slate-500 mb-1">1個月前體重</label>
+                            <input type="number" id="w-1m" step="0.1" placeholder="kg" oninput="calcWeight()" class="w-full text-base font-bold text-slate-800 bg-transparent border-b border-slate-300 focus:border-rose-500 outline-none">
+                        </div>
+                        <div class="bg-white/70 p-3 rounded-2xl border border-slate-100">
+                            <label class="block text-xs font-bold text-slate-500 mb-1">6個月前體重</label>
+                            <input type="number" id="w-6m" step="0.1" placeholder="kg" oninput="calcWeight()" class="w-full text-base font-bold text-slate-800 bg-transparent border-b border-slate-300 focus:border-rose-500 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 mb-4 text-center">
+                        <div class="bg-slate-100/80 p-2 rounded-xl">
+                            <div class="text-[11px] text-slate-500">目前 BMI</div>
+                            <div id="disp-bmi" class="font-display font-bold text-sm text-slate-700">--</div>
+                        </div>
+                        <div class="bg-slate-100/80 p-2 rounded-xl">
+                            <div class="text-[11px] text-slate-500">1個月體重變化</div>
+                            <div id="disp-1m-pct" class="font-display font-bold text-sm text-slate-700">--</div>
+                        </div>
+                        <div class="bg-slate-100/80 p-2 rounded-xl">
+                            <div class="text-[11px] text-slate-500">6個月體重變化</div>
+                            <div id="disp-6m-pct" class="font-display font-bold text-sm text-slate-700">--</div>
+                        </div>
+                    </div>
+
+                    <div class="mb
