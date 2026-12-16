@@ -316,4 +316,1101 @@
                         </div>
                     </div>
 
-                    <div class="mb
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-slate-600">1. Sub-acute 體重減輕分數 (優先採計1個月；無資料則採6個月)：</span>
+                            <span id="subacute-badge" class="text-xs bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full font-bold">自動判定：0 分</span>
+                        </div>
+                        <div class="grid grid-cols-5 gap-1.5 text-center text-xs">
+                            <label class="custom-option cursor-pointer">
+                                <input type="radio" name="subacute" value="0" checked onchange="updateScores()" class="hidden">
+                                <div class="p-2 rounded-xl border border-slate-200 bg-white transition-all">
+                                    <div class="font-bold">0 分</div>
+                                    <div class="text-[10px] opacity-80">0-1.9%</div>
+                                </div>
+                            </label>
+                            <label class="custom-option cursor-pointer">
+                                <input type="radio" name="subacute" value="1" onchange="updateScores()" class="hidden">
+                                <div class="p-2 rounded-xl border border-slate-200 bg-white transition-all">
+                                    <div class="font-bold">1 分</div>
+                                    <div class="text-[10px] opacity-80">1m: 2-2.9%<br>6m: 2-5.9%</div>
+                                </div>
+                            </label>
+                            <label class="custom-option cursor-pointer">
+                                <input type="radio" name="subacute" value="2" onchange="updateScores()" class="hidden">
+                                <div class="p-2 rounded-xl border border-slate-200 bg-white transition-all">
+                                    <div class="font-bold">2 分</div>
+                                    <div class="text-[10px] opacity-80">1m: 3-4.9%<br>6m: 6-9.9%</div>
+                                </div>
+                            </label>
+                            <label class="custom-option cursor-pointer">
+                                <input type="radio" name="subacute" value="3" onchange="updateScores()" class="hidden">
+                                <div class="p-2 rounded-xl border border-slate-200 bg-white transition-all">
+                                    <div class="font-bold">3 分</div>
+                                    <div class="text-[10px] opacity-80">1m: 5-9.9%<br>6m: 10-19.9%</div>
+                                </div>
+                            </label>
+                            <label class="custom-option cursor-pointer">
+                                <input type="radio" name="subacute" value="4" onchange="updateScores()" class="hidden">
+                                <div class="p-2 rounded-xl border border-slate-200 bg-white transition-all">
+                                    <div class="font-bold">4 分</div>
+                                    <div class="text-[10px] opacity-80">1m: ≧10%<br>6m: ≧20%</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="block text-xs font-bold text-slate-600 mb-2">2. Acute 近兩星期體重呈現：</span>
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs sm:text-sm">
+                            <label class="custom-option cursor-pointer">
+                                <input type="radio" name="acute" value="1" onchange="updateScores()" class="hidden">
+                                <div class="py-2.5 px-3 rounded-xl border border-slate-200 bg-white font-medium transition-all">📉 降低 (+1分)</div>
+                            </label>
+                            <label class="custom-option cursor-pointer">
+                                <input type="radio" name="acute" value="0" checked onchange="updateScores()" class="hidden">
+                                <div class="py-2.5 px-3 rounded-xl border border-slate-200 bg-white font-medium transition-all">➖ 沒有改變 (0分)</div>
+                            </label>
+                            <label class="custom-option cursor-pointer">
+                                <input type="radio" name="acute" value="0" onchange="updateScores()" class="hidden">
+                                <div class="py-2.5 px-3 rounded-xl border border-slate-200 bg-white font-medium transition-all">📈 增加 (0分)</div>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- A2. 攝食情況 -->
+                <section class="glass-card rounded-3xl p-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gradient-to-bl from-amber-500 to-yellow-400 text-white px-4 py-1.5 rounded-bl-2xl font-display font-bold text-sm shadow">
+                        A2 得分：<span id="score-a2" class="text-lg">0</span> 分
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-1">
+                        <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center font-black">A2</span>
+                        攝食情況 (Food Intake)
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-4">複選各項描述，系統將自動採計<strong>最高分項目</strong>作為 A2 得分</p>
+
+                    <div class="space-y-3">
+                        <div class="text-xs font-bold text-slate-600">最近幾個月食物攝取量與平常比較：</div>
+                        <div class="grid grid-cols-3 gap-2 text-xs sm:text-sm">
+                            <label class="custom-option cursor-pointer">
+                                <input type="checkbox" class="a2-item hidden" data-score="0" onchange="updateScores()">
+                                <div class="p-2.5 rounded-xl border border-slate-200 bg-white text-center transition-all">沒改變 (0)</div>
+                            </label>
+                            <label class="custom-option cursor-pointer">
+                                <input type="checkbox" class="a2-item hidden" data-score="0" onchange="updateScores()">
+                                <div class="p-2.5 rounded-xl border border-slate-200 bg-white text-center transition-all">比平常多 (0)</div>
+                            </label>
+                            <label class="custom-option cursor-pointer">
+                                <input type="checkbox" class="a2-item hidden" data-score="1" onchange="updateScores()">
+                                <div class="p-2.5 rounded-xl border border-slate-200 bg-white text-center transition-all">比平常少 (1)</div>
+                            </label>
+                        </div>
+
+                        <div class="text-xs font-bold text-slate-600 pt-2">目前進食情況：</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                            <label class="custom-option cursor-pointer">
+                                <input type="checkbox" class="a2-item hidden" data-score="1" onchange="updateScores()">
+                                <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🍚 正常飲食，但較少 (1分)</div>
+                            </label>
+                            <label class="custom-option cursor-pointer">
+                                <input type="checkbox" class="a2-item hidden" data-score="2" onchange="updateScores()">
+                                <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🥣 少許固體食物 (2分)</div>
+                            </label>
+                            <label class="custom-option cursor-pointer">
+                                <input type="checkbox" class="a2-item hidden" data-score="3" onchange="updateScores()">
+                                <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🥤 僅液體食物 (3分)</div>
+                            </label>
+                            <label class="custom-option cursor-pointer">
+                                <input type="checkbox" class="a2-item hidden" data-score="3" onchange="updateScores()">
+                                <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🥛 僅營養補充品 (3分)</div>
+                            </label>
+                            <label class="custom-option cursor-pointer">
+                                <input type="checkbox" class="a2-item hidden" data-score="4" onchange="updateScores()">
+                                <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">💧 非常少，幾乎沒吃 (4分)</div>
+                            </label>
+                            <label class="custom-option cursor-pointer">
+                                <input type="checkbox" class="a2-item hidden" data-score="0" onchange="updateScores()">
+                                <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">💉 僅靠管灌餵食或靜脈營養 (0分)</div>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- A3. 腸胃症狀 -->
+                <section class="glass-card rounded-3xl p-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gradient-to-bl from-emerald-500 to-teal-400 text-white px-4 py-1.5 rounded-bl-2xl font-display font-bold text-sm shadow">
+                        A3 得分：<span id="score-a3" class="text-lg">0</span> 分
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-1">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center font-black">A3</span>
+                        腸胃與影響進食症狀 (Symptoms)
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-4">近兩星期影響攝食的問題（可複選，<strong>分數將自動加總</strong>）</p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs sm:text-sm">
+                        <label class="custom-option cursor-pointer">
+                            <input type="checkbox" id="a3-none" class="hidden" onchange="toggleNoSymptoms(this)">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">✨ 沒有問題 (0分)</div>
+                        </label>
+                        <label class="custom-option cursor-pointer">
+                            <input type="checkbox" class="a3-item hidden" data-score="3" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">😞 沒食慾/不想吃 (+3)</div>
+                        </label>
+                        <label class="custom-option cursor-pointer">
+                            <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🤢 噁心 (+1)</div>
+                        </label>
+                        <label class="custom-option cursor-pointer">
+                            <input type="checkbox" class="a3-item hidden" data-score="3" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🤮 嘔吐 (+3)</div>
+                        </label>
+                        <label class="custom-option cursor-pointer">
+                            <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">😣 便秘 (+1)</div>
+                        </label>
+                        <label class="custom-option cursor-pointer">
+                            <input type="checkbox" class="a3-item hidden" data-score="3" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🚽 腹瀉 (+3)</div>
+                        </label>
+                        <label class="custom-option cursor-pointer">
+                            <input type="checkbox" class="a3-item hidden" data-score="2" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">👄 口痛/黏膜炎 (+2)</div>
+                        </label>
+                        <label class="custom-option cursor-pointer">
+                            <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🏜️ 口乾 (+1)</div>
+                        </label>
+                        <label class="custom-option cursor-pointer">
+                            <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">👃 嗅覺困擾 (+1)</div>
+                        </label>
+                        <label class="custom-option cursor-pointer">
+                            <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">👅 味覺改變/沒興趣 (+1)</div>
+                        </label>
+                        <label class="custom-option cursor-pointer">
+                            <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🗣️ 吞嚥困難 (+1)</div>
+                        </label>
+                        <label class="custom-option cursor-pointer">
+                            <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🎈 易飽脹 (+1)</div>
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2 bg-white p-2 rounded-xl border border-slate-200">
+                            <label class="custom-option cursor-pointer shrink-0">
+                                <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                                <div class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 transition-all">⚡ 疼痛 (+1)</div>
+                            </label>
+                            <input type="text" id="pain-site" placeholder="疼痛部位..." class="w-full text-xs outline-none bg-transparent">
+                        </div>
+                        <div class="flex items-center gap-2 bg-white p-2 rounded-xl border border-slate-200">
+                            <label class="custom-option cursor-pointer shrink-0">
+                                <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                                <div class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 transition-all">💬 其他 (+1)</div>
+                            </label>
+                            <input type="text" id="other-symptom" placeholder="沮喪、牙齒或經濟..." class="w-full text-xs outline-none bg-transparent">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- A4. 功能性活動力 -->
+                <section class="glass-card rounded-3xl p-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gradient-to-bl from-indigo-500 to-purple-500 text-white px-4 py-1.5 rounded-bl-2xl font-display font-bold text-sm shadow">
+                        A4 得分：<span id="score-a4" class="text-lg">0</span> 分
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
+                        <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center font-black">A4</span>
+                        功能性活動力 (Activities and Function)
+                    </h3>
+
+                    <div class="space-y-2 text-xs sm:text-sm">
+                        <label class="custom-option cursor-pointer block">
+                            <input type="radio" name="a4" value="0" checked onchange="updateScores()" class="hidden">
+                            <div class="p-3 rounded-xl border border-slate-200 bg-white transition-all flex justify-between items-center">
+                                <span>🏃 正常，無任何限制</span>
+                                <span class="font-bold opacity-80">0 分</span>
+                            </div>
+                        </label>
+                        <label class="custom-option cursor-pointer block">
+                            <input type="radio" name="a4" value="1" onchange="updateScores()" class="hidden">
+                            <div class="p-3 rounded-xl border border-slate-200 bg-white transition-all flex justify-between items-center">
+                                <span>🚶 與平常不同，但日常生活仍能自我料理</span>
+                                <span class="font-bold opacity-80">1 分</span>
+                            </div>
+                        </label>
+                        <label class="custom-option cursor-pointer block">
+                            <input type="radio" name="a4" value="2" onchange="updateScores()" class="hidden">
+                            <div class="p-3 rounded-xl border border-slate-200 bg-white transition-all flex justify-between items-center">
+                                <span>🛋️ 感覺不舒服，但臥床或靜坐不長於半天</span>
+                                <span class="font-bold opacity-80">2 分</span>
+                            </div>
+                        </label>
+                        <label class="custom-option cursor-pointer block">
+                            <input type="radio" name="a4" value="3" onchange="updateScores()" class="hidden">
+                            <div class="p-3 rounded-xl border border-slate-200 bg-white transition-all flex justify-between items-center">
+                                <span>🛏️ 輕微活動，長時間臥床或靜坐</span>
+                                <span class="font-bold opacity-80">3 分</span>
+                            </div>
+                        </label>
+                        <label class="custom-option cursor-pointer block">
+                            <input type="radio" name="a4" value="3" onchange="updateScores()" class="hidden">
+                            <div class="p-3 rounded-xl border border-slate-200 bg-white transition-all flex justify-between items-center">
+                                <span>🛌 幾乎完全臥床，很少下床</span>
+                                <span class="font-bold opacity-80">3 分</span>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 右欄 (5/12)：醫療專業人員評估區 (B, C, D) -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- B. 疾病與營養需求相關 -->
+                <section class="glass-card rounded-3xl p-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gradient-to-bl from-sky-500 to-blue-600 text-white px-4 py-1.5 rounded-bl-2xl font-display font-bold text-sm shadow">
+                        B 得分：<span id="score-b" class="text-lg">1</span> 分
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
+                        <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center font-black">B</span>
+                        疾病與營養需求
+                    </h3>
+
+                    <div class="grid grid-cols-2 gap-3 mb-4 bg-sky-50/70 p-3 rounded-2xl border border-sky-100">
+                        <div>
+                            <label class="block text-xs font-bold text-sky-800 mb-1">主要疾病階段 (Stage)</label>
+                            <div class="flex gap-1">
+                                <label class="custom-option-blue cursor-pointer flex-1 text-center">
+                                    <input type="radio" name="stage" value="Ⅰ" class="hidden">
+                                    <div class="py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold">Ⅰ</div>
+                                </label>
+                                <label class="custom-option-blue cursor-pointer flex-1 text-center">
+                                    <input type="radio" name="stage" value="Ⅱ" class="hidden">
+                                    <div class="py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold">Ⅱ</div>
+                                </label>
+                                <label class="custom-option-blue cursor-pointer flex-1 text-center">
+                                    <input type="radio" name="stage" value="Ⅲ" class="hidden">
+                                    <div class="py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold">Ⅲ</div>
+                                </label>
+                                <label class="custom-option-blue cursor-pointer flex-1 text-center">
+                                    <input type="radio" name="stage" value="Ⅳ" class="hidden">
+                                    <div class="py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold">Ⅳ</div>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-sky-800 mb-1">治療方式</label>
+                            <div class="flex flex-wrap gap-1 text-[11px]">
+                                <label class="custom-option-blue cursor-pointer">
+                                    <input type="checkbox" class="tx-item hidden" value="手術">
+                                    <div class="px-2 py-1 rounded-lg bg-white border border-sky-200">手術</div>
+                                </label>
+                                <label class="custom-option-blue cursor-pointer">
+                                    <input type="checkbox" class="tx-item hidden" value="放療">
+                                    <div class="px-2 py-1 rounded-lg bg-white border border-sky-200">放療</div>
+                                </label>
+                                <label class="custom-option-blue cursor-pointer">
+                                    <input type="checkbox" class="tx-item hidden" value="化療">
+                                    <div class="px-2 py-1 rounded-lg bg-white border border-sky-200">化療</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 text-xs sm:text-sm">
+                        <label class="custom-option-blue cursor-pointer block">
+                            <input type="checkbox" class="b-item hidden" checked data-score="1" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white flex justify-between items-center transition-all">
+                                <span>🎗️ 癌症 (Cancer)</span>
+                                <span class="font-bold">+1 分</span>
+                            </div>
+                        </label>
+                        <label class="custom-option-blue cursor-pointer block">
+                            <input type="checkbox" class="b-item hidden" data-score="1" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white flex justify-between items-center transition-all">
+                                <span>🛡️ 後天免疫不全症候群 (AIDS)</span>
+                                <span class="font-bold">+1 分</span>
+                            </div>
+                        </label>
+                        <label class="custom-option-blue cursor-pointer block">
+                            <input type="checkbox" class="b-item hidden" data-score="1" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white flex justify-between items-center transition-all">
+                                <span>🫁 肺臟或心臟惡病質</span>
+                                <span class="font-bold">+1 分</span>
+                            </div>
+                        </label>
+                        <label class="custom-option-blue cursor-pointer block">
+                            <input type="checkbox" class="b-item hidden" data-score="1" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white flex justify-between items-center transition-all">
+                                <span>🩹 褥瘡、開放性傷口或廔管</span>
+                                <span class="font-bold">+1 分</span>
+                            </div>
+                        </label>
+                        <label class="custom-option-blue cursor-pointer block">
+                            <input type="checkbox" class="b-item hidden" data-score="1" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white flex justify-between items-center transition-all">
+                                <span>🚑 創傷 (Trauma)</span>
+                                <span class="font-bold">+1 分</span>
+                            </div>
+                        </label>
+                        <label class="custom-option-blue cursor-pointer block">
+                            <input type="checkbox" id="b-age65" class="b-item hidden" data-score="1" onchange="updateScores()">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white flex justify-between items-center transition-all">
+                                <span>👴 年齡 ＞ 65 歲以上</span>
+                                <span class="font-bold">+1 分</span>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- C. 代謝壓力 -->
+                <section class="glass-card rounded-3xl p-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gradient-to-bl from-fuchsia-500 to-pink-500 text-white px-4 py-1.5 rounded-bl-2xl font-display font-bold text-sm shadow">
+                        C 得分：<span id="score-c" class="text-lg">0</span> 分
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-3">
+                        <span class="w-7 h-7 rounded-lg bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center font-black">C</span>
+                        代謝壓力 (Metabolic Demand)
+                    </h3>
+
+                    <div class="grid grid-cols-2 gap-2.5 text-xs">
+                        <label class="custom-option cursor-pointer">
+                            <input type="radio" name="c-stress" value="0" checked onchange="updateScores()" class="hidden">
+                            <div class="p-3 rounded-2xl border border-slate-200 bg-white h-full transition-all">
+                                <div class="font-black text-sm mb-1">🟢 無壓力 (0分)</div>
+                                <ul class="text-[11px] opacity-85 space-y-0.5">
+                                    <li>• 沒有發燒</li>
+                                    <li>• 無使用類固醇</li>
+                                </ul>
+                            </div>
+                        </label>
+                        <label class="custom-option cursor-pointer">
+                            <input type="radio" name="c-stress" value="1" onchange="updateScores()" class="hidden">
+                            <div class="p-3 rounded-2xl border border-slate-200 bg-white h-full transition-all">
+                                <div class="font-black text-sm mb-1">🟡 低度壓力 (1分)</div>
+                                <ul class="text-[11px] opacity-85 space-y-0.5">
+                                    <li>• 發燒 ＜38℃ / ＜72hr</li>
+                                    <li>• 低劑量類固醇 (&lt;10mg/d)</li>
+                                </ul>
+                            </div>
+                        </label>
+                        <label class="custom-option cursor-pointer">
+                            <input type="radio" name="c-stress" value="2" onchange="updateScores()" class="hidden">
+                            <div class="p-3 rounded-2xl border border-slate-200 bg-white h-full transition-all">
+                                <div class="font-black text-sm mb-1">🟠 中度壓力 (2分)</div>
+                                <ul class="text-[11px] opacity-85 space-y-0.5">
+                                    <li>• 發燒 38-38.8℃ / 72hr</li>
+                                    <li>• 中劑量類固醇 (10-30mg/d)</li>
+                                </ul>
+                            </div>
+                        </label>
+                        <label class="custom-option cursor-pointer">
+                            <input type="radio" name="c-stress" value="3" onchange="updateScores()" class="hidden">
+                            <div class="p-3 rounded-2xl border border-slate-200 bg-white h-full transition-all">
+                                <div class="font-black text-sm mb-1">🔴 高度壓力 (3分)</div>
+                                <ul class="text-[11px] opacity-85 space-y-0.5">
+                                    <li>• 發燒 ＞38.8℃ / ＞72hr</li>
+                                    <li>• 高劑量類固醇 (&gt;30mg/d)</li>
+                                </ul>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- D. 身體檢查 (Physical Exam) -->
+                <section class="glass-card rounded-3xl p-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gradient-to-bl from-violet-600 to-indigo-600 text-white px-4 py-1.5 rounded-bl-2xl font-display font-bold text-sm shadow">
+                        D 得分：<span id="score-d" class="text-lg">0</span> 分
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-1">
+                        <span class="w-7 h-7 rounded-lg bg-violet-100 text-violet-600 flex items-center justify-center font-black">D</span>
+                        身體檢查 (Physical Exam)
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-3">0=沒缺乏, +1=輕度, +2=中度, +3=重度（D總分為整體主觀總評 0~3分）</p>
+
+                    <details class="mb-3 bg-white/70 rounded-2xl border border-slate-200 p-3">
+                        <summary class="text-xs font-bold text-violet-700 cursor-pointer select-none flex items-center justify-between">
+                            <span>🔍 點擊展開細部身體部位檢查表 (脂肪 / 肌肉 / 體液)</span>
+                            <span class="text-[11px] bg-violet-100 px-2 py-0.5 rounded-full">輔助參考</span>
+                        </summary>
+                        <div class="mt-3 space-y-3 text-xs">
+                            <div>
+                                <div class="font-bold text-slate-700 mb-1 border-b pb-1">1. 脂肪檢查 (下眼窩、皮下脂肪層、肋骨處)</div>
+                                <div class="grid grid-cols-4 gap-1 text-center">
+                                    <button type="button" onclick="setSubD('fat', 0)" class="sub-d-fat py-1 rounded bg-violet-600 text-white font-bold">0 正常</button>
+                                    <button type="button" onclick="setSubD('fat', 1)" class="sub-d-fat py-1 rounded bg-slate-100">+1 輕度</button>
+                                    <button type="button" onclick="setSubD('fat', 2)" class="sub-d-fat py-1 rounded bg-slate-100">+2 中度</button>
+                                    <button type="button" onclick="setSubD('fat', 3)" class="sub-d-fat py-1 rounded bg-slate-100">+3 重度</button>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-700 mb-1 border-b pb-1">2. 肌肉儲存 (顳部、鎖骨、肩膀、肩胛骨、虎口、四頭肌、腓腸肌)</div>
+                                <div class="grid grid-cols-4 gap-1 text-center">
+                                    <button type="button" onclick="setSubD('muscle', 0)" class="sub-d-muscle py-1 rounded bg-violet-600 text-white font-bold">0 正常</button>
+                                    <button type="button" onclick="setSubD('muscle', 1)" class="sub-d-muscle py-1 rounded bg-slate-100">+1 輕度</button>
+                                    <button type="button" onclick="setSubD('muscle', 2)" class="sub-d-muscle py-1 rounded bg-slate-100">+2 中度</button>
+                                    <button type="button" onclick="setSubD('muscle', 3)" class="sub-d-muscle py-1 rounded bg-slate-100">+3 重度</button>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-700 mb-1 border-b pb-1">3. 體液滯留情況 (踝部水腫、薦骨水腫、腹水)</div>
+                                <div class="grid grid-cols-4 gap-1 text-center">
+                                    <button type="button" onclick="setSubD('fluid', 0)" class="sub-d-fluid py-1 rounded bg-violet-600 text-white font-bold">0 無</button>
+                                    <button type="button" onclick="setSubD('fluid', 1)" class="sub-d-fluid py-1 rounded bg-slate-100">+1 輕度</button>
+                                    <button type="button" onclick="setSubD('fluid', 2)" class="sub-d-fluid py-1 rounded bg-slate-100">+2 中度</button>
+                                    <button type="button" onclick="setSubD('fluid', 3)" class="sub-d-fluid py-1 rounded bg-slate-100">+3 重度</button>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <div class="text-xs font-bold text-slate-700 mb-2">D 身體檢查整體缺乏程度總評 (計入總分)：</div>
+                    <div class="grid grid-cols-4 gap-2 text-center text-xs">
+                        <label class="custom-option-purple cursor-pointer">
+                            <input type="radio" name="d-total" value="0" checked onchange="updateScores()" class="hidden">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">
+                                <div class="font-black text-sm">0 分</div>
+                                <div>沒缺乏</div>
+                            </div>
+                        </label>
+                        <label class="custom-option-purple cursor-pointer">
+                            <input type="radio" name="d-total" value="1" onchange="updateScores()" class="hidden">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">
+                                <div class="font-black text-sm">+1 分</div>
+                                <div>輕度缺乏</div>
+                            </div>
+                        </label>
+                        <label class="custom-option-purple cursor-pointer">
+                            <input type="radio" name="d-total" value="2" onchange="updateScores()" class="hidden">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">
+                                <div class="font-black text-sm">+2 分</div>
+                                <div>中度缺乏</div>
+                            </div>
+                        </label>
+                        <label class="custom-option-purple cursor-pointer">
+                            <input type="radio" name="d-total" value="3" onchange="updateScores()" class="hidden">
+                            <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">
+                                <div class="font-black text-sm">+3 分</div>
+                                <div>重度缺乏</div>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- 視覺化分析與營養介入建議儀表板 -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-white">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6 border-b border-slate-200 pb-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-800 flex items-center gap-2">
+                        <i data-lucide="bar-chart-3" class="w-7 h-7 text-rose-500"></i>
+                        PG-SGA 整體營養評估結果與視覺分析
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500">根據各項權重即時演算風險等級，支援一鍵同步至 Google 試算表</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <!-- 同步至 Google 試算表按鈕 -->
+                    <button type="button" id="btn-sync-sheet" onclick="syncToGoogleSheet()" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold px-5 py-2.5 rounded-2xl shadow-lg shadow-emerald-500/30 flex items-center gap-2 transition-all active:scale-95">
+                        <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+                        <span>同步至 Google 試算表</span>
+                    </button>
+                    <!-- 複製文字報告按鈕 -->
+                    <button type="button" onclick="copyReport()" class="bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white font-bold px-5 py-2.5 rounded-2xl shadow-lg shadow-rose-500/30 flex items-center gap-2 transition-all active:scale-95">
+                        <i data-lucide="clipboard-copy" class="w-4 h-4"></i>
+                        <span>複製評估報告</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- 左側：總分大看板與分級徽章 -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div id="result-banner" class="rounded-3xl p-6 text-white bg-gradient-to-br from-emerald-400 to-teal-600 shadow-xl transition-all duration-500">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider font-bold bg-white/25 px-3 py-1 rounded-full">PG-SGA 總得分</span>
+                                <div class="mt-2 flex items-baseline gap-2">
+                                    <span id="total-score-display" class="text-6xl font-black font-display">1</span>
+                                    <span class="text-lg font-bold opacity-90">分</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs opacity-90 block">營養狀況分級</span>
+                                <span id="sga-grade-badge" class="inline-block mt-1 text-xl sm:text-2xl font-black bg-white text-teal-700 px-4 py-1.5 rounded-2xl shadow">
+                                    SGA-A 營養良好
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-5 gap-1.5 mt-6 pt-4 border-t border-white/25 text-center text-xs">
+                            <div class="bg-black/15 rounded-xl p-2">
+                                <div class="opacity-80">A總分</div>
+                                <div id="summary-a" class="font-display font-bold text-base">0</div>
+                            </div>
+                            <div class="bg-black/15 rounded-xl p-2">
+                                <div class="opacity-80">B疾病</div>
+                                <div id="summary-b" class="font-display font-bold text-base">1</div>
+                            </div>
+                            <div class="bg-black/15 rounded-xl p-2">
+                                <div class="opacity-80">C壓力</div>
+                                <div id="summary-c" class="font-display font-bold text-base">0</div>
+                            </div>
+                            <div class="bg-black/15 rounded-xl p-2">
+                                <div class="opacity-80">D體檢</div>
+                                <div id="summary-d" class="font-display font-bold text-base">0</div>
+                            </div>
+                            <div class="bg-white/25 rounded-xl p-2">
+                                <div class="font-bold">總分</div>
+                                <div id="summary-total" class="font-display font-black text-base">1</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/90 rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <h4 class="text-sm font-black text-slate-700 flex items-center gap-1.5 mb-2">
+                            <i data-lucide="stethoscope" class="w-4 h-4 text-rose-500"></i> 臨床營養介入建議：
+                        </h4>
+                        <p id="clinical-advice" class="text-sm text-slate-700 leading-relaxed font-medium">
+                            目前不需要介入，但在治療過程中需定期再進行評估。
+                        </p>
+                        
+                        <div class="mt-3 pt-3 border-t border-slate-100">
+                            <label class="block text-xs font-bold text-slate-500 mb-1">📝 個別化營養介入紀錄 / 備註：</label>
+                            <textarea id="custom-notes" rows="2" placeholder="可輸入熱量蛋白質目標、管灌配方建議或衛教重點..." class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:border-rose-400 outline-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：Chart.js 雷達圖與分佈圖 -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white/80 p-4 rounded-3xl border border-slate-100 flex flex-col items-center justify-center">
+                        <h4 class="text-xs font-bold text-slate-500 mb-2">各項構面得分分佈 (長條圖)</h4>
+                        <div class="w-full h-56">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white/80 p-4 rounded-3xl border border-slate-100 flex flex-col items-center justify-center">
+                        <h4 class="text-xs font-bold text-slate-500 mb-2">營養風險指標雷達圖</h4>
+                        <div class="w-full h-56">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 評分標準對照表 -->
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div id="tier-0" class="p-3.5 rounded-2xl border-2 border-emerald-400 bg-emerald-50/80 transition-all">
+                    <div class="font-black text-emerald-700 text-sm mb-1">0-1 分｜營養良好 (SGA-A)</div>
+                    <p class="text-slate-600">目前不需要介入，但在治療過程中需定期再進行評估。</p>
+                </div>
+                <div id="tier-1" class="p-3.5 rounded-2xl border border-slate-200 bg-white/60 transition-all">
+                    <div class="font-black text-amber-600 text-sm mb-1">2-3 分｜輕度營養不良 (SGA-A)</div>
+                    <p class="text-slate-600">針對疾病症狀、或檢驗值，對病患及家屬進行衛教。</p>
+                </div>
+                <div id="tier-2" class="p-3.5 rounded-2xl border border-slate-200 bg-white/60 transition-all">
+                    <div class="font-black text-orange-600 text-sm mb-1">4-8 分｜中度營養不良 (SGA-B)</div>
+                    <p class="text-slate-600">需要醫師、護理師和營養師的介入，來矯正疾病症狀。</p>
+                </div>
+                <div id="tier-3" class="p-3.5 rounded-2xl border border-slate-200 bg-white/60 transition-all">
+                    <div class="font-black text-rose-600 text-sm mb-1">≧ 9 分｜嚴重營養不良 (SGA-C)</div>
+                    <p class="text-slate-600">顯示目前病患急迫需要營養的介入。</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部懸浮即時總分狀態列 -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-2xl">
+        <div class="bg-slate-900/90 backdrop-blur-md text-white px-5 py-3 rounded-full shadow-2xl border border-white/15 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div id="floating-dot" class="w-3.5 h-3.5 rounded-full bg-emerald-400 animate-ping"></div>
+                <span class="text-xs sm:text-sm font-bold">目前 PG-SGA 總分：</span>
+                <span id="floating-score" class="text-xl font-black font-display text-amber-400">1 分</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="floating-grade" class="hidden sm:inline-block text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                    SGA-A 營養良好
+                </span>
+                <button type="button" onclick="syncToGoogleSheet()" class="text-xs bg-emerald-500 text-white font-bold px-3 py-1.5 rounded-full hover:bg-emerald-400 transition-colors">
+                    ☁️ 同步試算表
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 自訂提示訊息框 -->
+    <div id="toast" class="fixed top-20 right-5 z-50 transform translate-x-full opacity-0 transition-all duration-300 bg-slate-800 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2 text-sm font-bold">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+        <span id="toast-msg">操作成功！</span>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        let barChartInstance = null;
+        let radarChartInstance = null;
+        let subDScores = { fat: 0, muscle: 0, fluid: 0 };
+        let currentStageMode = 'inpatient';
+
+        // 讀取已儲存的 Google Apps Script URL
+        function loadGasUrl() {
+            const savedUrl = localStorage.getItem('pg_sga_gas_url');
+            if (savedUrl) {
+                document.getElementById('gas-url-input').value = savedUrl;
+                document.getElementById('gas-status-text').textContent = "已連結試算表 ✓";
+            }
+        }
+
+        function toggleGasModal() {
+            const modal = document.getElementById('gas-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function saveGasUrl() {
+            const url = document.getElementById('gas-url-input').value.trim();
+            if (!url || !url.startsWith('https://script.google.com/')) {
+                showToast("⚠️ 請輸入有效的 Google Apps Script 網址！");
+                return;
+            }
+            localStorage.setItem('pg_sga_gas_url', url);
+            document.getElementById('gas-status-text').textContent = "已連結試算表 ✓";
+            toggleGasModal();
+            showToast("✅ Google 試算表連結已儲存！");
+        }
+
+        // 傳送評估資料至 Google 試算表
+        async function syncToGoogleSheet() {
+            const gasUrl = localStorage.getItem('pg_sga_gas_url');
+            if (!gasUrl) {
+                toggleGasModal();
+                showToast("💡 請先貼上您的 Google Apps Script 網址！");
+                return;
+            }
+
+            const btn = document.getElementById('btn-sync-sheet');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> <span>傳送中...</span>`;
+            lucide.createIcons();
+
+            const timepoint = currentStageMode === 'inpatient' 
+                ? document.getElementById('p-timepoint').value 
+                : document.getElementById('p-out-timepoint').value;
+
+            const payload = {
+                timepoint: timepoint,
+                pId: document.getElementById('p-id').value,
+                pName: document.getElementById('p-name').value,
+                pGender: document.getElementById('p-gender').value,
+                pAge: document.getElementById('p-age').value,
+                pCancer: document.getElementById('p-cancer').value,
+                height: document.getElementById('w-height').value,
+                weight: document.getElementById('w-current').value,
+                bmi: document.getElementById('disp-bmi').textContent,
+                calPct: document.getElementById('cal-pct').value,
+                proPct: document.getElementById('pro-pct').value,
+                scoreA1: parseInt(document.getElementById('score-a1').textContent),
+                scoreA2: parseInt(document.getElementById('score-a2').textContent),
+                scoreA3: parseInt(document.getElementById('score-a3').textContent),
+                scoreA4: parseInt(document.getElementById('score-a4').textContent),
+                totalA: parseInt(document.getElementById('summary-a').textContent),
+                scoreB: parseInt(document.getElementById('score-b').textContent),
+                scoreC: parseInt(document.getElementById('score-c').textContent),
+                scoreD: parseInt(document.getElementById('score-d').textContent),
+                grandTotal: parseInt(document.getElementById('total-score-display').textContent),
+                grade: document.getElementById('sga-grade-badge').textContent.trim(),
+                advice: document.getElementById('clinical-advice').textContent.trim(),
+                notes: document.getElementById('custom-notes').value
+            };
+
+            try {
+                // 使用 text/plain 避開瀏覽器 CORS 預檢請求 (Preflight) 限制，GAS doPost 依然可正常解析 JSON
+                await fetch(gasUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                showToast("🎉 資料已成功同步至 Google 試算表！");
+            } catch (err) {
+                console.error(err);
+                showToast("❌ 同步失敗，請檢查網路或 Apps Script 網址權限！");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                lucide.createIcons();
+            }
+        }
+
+        function setStage(stage) {
+            currentStageMode = stage;
+            const btnIn = document.getElementById('btn-inpatient');
+            const btnOut = document.getElementById('btn-outpatient');
+            const fieldsIn = document.getElementById('stage-inpatient-fields');
+            const fieldsOut = document.getElementById('stage-outpatient-fields');
+
+            if (stage === 'inpatient') {
+                btnIn.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-rose-500 shadow transition-all";
+                btnOut.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-white/10 transition-all";
+                fieldsIn.classList.remove('hidden');
+                fieldsIn.classList.add('grid');
+                fieldsOut.classList.add('hidden');
+                fieldsOut.classList.remove('grid');
+            } else {
+                btnOut.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigo-600 shadow transition-all";
+                btnIn.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-white/10 transition-all";
+                fieldsOut.classList.remove('hidden');
+                fieldsOut.classList.add('grid');
+                fieldsIn.classList.add('hidden');
+                fieldsIn.classList.remove('grid');
+            }
+        }
+
+        function checkAgeBonus() {
+            const age = parseFloat(document.getElementById('p-age').value);
+            const ageCheckbox = document.getElementById('b-age65');
+            if (!isNaN(age)) {
+                ageCheckbox.checked = age > 65;
+                updateScores();
+            }
+        }
+
+        function calcWeight() {
+            const h = parseFloat(document.getElementById('w-height').value);
+            const curr = parseFloat(document.getElementById('w-current').value);
+            const w1m = parseFloat(document.getElementById('w-1m').value);
+            const w6m = parseFloat(document.getElementById('w-6m').value);
+
+            const bmiEl = document.getElementById('disp-bmi');
+            if (h > 0 && curr > 0) {
+                const bmi = (curr / Math.pow(h / 100, 2)).toFixed(1);
+                bmiEl.textContent = `${bmi} kg/m²`;
+            } else {
+                bmiEl.textContent = '--';
+            }
+
+            let autoSubScore = null;
+
+            const el1m = document.getElementById('disp-1m-pct');
+            if (w1m > 0 && curr > 0) {
+                const pct1m = ((w1m - curr) / w1m) * 100;
+                el1m.textContent = pct1m > 0 ? `減少 ${pct1m.toFixed(1)}%` : `增加 ${Math.abs(pct1m).toFixed(1)}%`;
+                el1m.className = pct1m >= 2 ? "font-display font-bold text-sm text-rose-600" : "font-display font-bold text-sm text-emerald-600";
+                
+                if (pct1m >= 10) autoSubScore = 4;
+                else if (pct1m >= 5) autoSubScore = 3;
+                else if (pct1m >= 3) autoSubScore = 2;
+                else if (pct1m >= 2) autoSubScore = 1;
+                else autoSubScore = 0;
+            } else {
+                el1m.textContent = '--';
+                el1m.className = "font-display font-bold text-sm text-slate-700";
+            }
+
+            const el6m = document.getElementById('disp-6m-pct');
+            if (w6m > 0 && curr > 0) {
+                const pct6m = ((w6m - curr) / w6m) * 100;
+                el6m.textContent = pct6m > 0 ? `減少 ${pct6m.toFixed(1)}%` : `增加 ${Math.abs(pct6m).toFixed(1)}%`;
+                el6m.className = pct6m >= 2 ? "font-display font-bold text-sm text-rose-600" : "font-display font-bold text-sm text-emerald-600";
+
+                if (autoSubScore === null) {
+                    if (pct6m >= 20) autoSubScore = 4;
+                    else if (pct6m >= 10) autoSubScore = 3;
+                    else if (pct6m >= 6) autoSubScore = 2;
+                    else if (pct6m >= 2) autoSubScore = 1;
+                    else autoSubScore = 0;
+                }
+            } else {
+                el6m.textContent = '--';
+                el6m.className = "font-display font-bold text-sm text-slate-700";
+            }
+
+            if (autoSubScore !== null) {
+                document.querySelectorAll('input[name="subacute"]').forEach(r => {
+                    if (parseInt(r.value) === autoSubScore) r.checked = true;
+                });
+                document.getElementById('subacute-badge').textContent = `自動判定：${autoSubScore} 分`;
+            }
+
+            updateScores();
+        }
+
+        function toggleNoSymptoms(checkbox) {
+            if (checkbox.checked) {
+                document.querySelectorAll('.a3-item').forEach(item => item.checked = false);
+            }
+            updateScores();
+        }
+
+        function setSubD(type, val) {
+            subDScores[type] = val;
+            document.querySelectorAll(`.sub-d-${type}`).forEach((btn, idx) => {
+                if (idx === val) {
+                    btn.className = `sub-d-${type} py-1 rounded bg-violet-600 text-white font-bold`;
+                } else {
+                    btn.className = `sub-d-${type} py-1 rounded bg-slate-100 text-slate-700`;
+                }
+            });
+            const maxD = Math.max(subDScores.fat, subDScores.muscle, subDScores.fluid);
+            document.querySelectorAll('input[name="d-total"]').forEach(r => {
+                if (parseInt(r.value) === maxD) r.checked = true;
+            });
+            updateScores();
+        }
+
+        function updateScores() {
+            const subacute = parseInt(document.querySelector('input[name="subacute"]:checked')?.value || 0);
+            const acute = parseInt(document.querySelector('input[name="acute"]:checked')?.value || 0);
+            const scoreA1 = subacute + acute;
+            document.getElementById('score-a1').textContent = scoreA1;
+
+            let scoreA2 = 0;
+            document.querySelectorAll('.a2-item:checked').forEach(item => {
+                const s = parseInt(item.dataset.score);
+                if (s > scoreA2) scoreA2 = s;
+            });
+            document.getElementById('score-a2').textContent = scoreA2;
+
+            let scoreA3 = 0;
+            const checkedA3 = document.querySelectorAll('.a3-item:checked');
+            if (checkedA3.length > 0) {
+                document.getElementById('a3-none').checked = false;
+                checkedA3.forEach(item => {
+                    scoreA3 += parseInt(item.dataset.score);
+                });
+            }
+            document.getElementById('score-a3').textContent = scoreA3;
+
+            const scoreA4 = parseInt(document.querySelector('input[name="a4"]:checked')?.value || 0);
+            document.getElementById('score-a4').textContent = scoreA4;
+
+            const totalA = scoreA1 + scoreA2 + scoreA3 + scoreA4;
+
+            let scoreB = 0;
+            document.querySelectorAll('.b-item:checked').forEach(item => {
+                scoreB += parseInt(item.dataset.score);
+            });
+            document.getElementById('score-b').textContent = scoreB;
+
+            const scoreC = parseInt(document.querySelector('input[name="c-stress"]:checked')?.value || 0);
+            document.getElementById('score-c').textContent = scoreC;
+
+            const scoreD = parseInt(document.querySelector('input[name="d-total"]:checked')?.value || 0);
+            document.getElementById('score-d').textContent = scoreD;
+
+            const grandTotal = totalA + scoreB + scoreC + scoreD;
+
+            document.getElementById('summary-a').textContent = totalA;
+            document.getElementById('summary-b').textContent = scoreB;
+            document.getElementById('summary-c').textContent = scoreC;
+            document.getElementById('summary-d').textContent = scoreD;
+            document.getElementById('summary-total').textContent = grandTotal;
+            document.getElementById('total-score-display').textContent = grandTotal;
+            document.getElementById('floating-score').textContent = `${grandTotal} 分`;
+
+            updateGradeVisuals(grandTotal);
+            updateCharts(scoreA1, scoreA2, scoreA3, scoreA4, scoreB, scoreC, scoreD);
+        }
+
+        function updateGradeVisuals(total) {
+            const banner = document.getElementById('result-banner');
+            const badge = document.getElementById('sga-grade-badge');
+            const advice = document.getElementById('clinical-advice');
+            const floatGrade = document.getElementById('floating-grade');
+            const floatDot = document.getElementById('floating-dot');
+
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`tier-${i}`).className = "p-3.5 rounded-2xl border border-slate-200 bg-white/60 transition-all opacity-75";
+            }
+
+            if (total <= 1) {
+                banner.className = "rounded-3xl p-6 text-white bg-gradient-to-br from-emerald-400 to-teal-600 shadow-xl transition-all duration-500";
+                badge.className = "inline-block mt-1 text-xl sm:text-2xl font-black bg-white text-teal-700 px-4 py-1.5 rounded-2xl shadow";
+                badge.textContent = "SGA-A 營養良好";
+                advice.textContent = "目前不需要介入，但在治療過程中需定期，再進行評估。";
+                floatGrade.textContent = "SGA-A 營養良好";
+                floatGrade.className = "hidden sm:inline-block text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+                floatDot.className = "w-3.5 h-3.5 rounded-full bg-emerald-400 animate-ping";
+                document.getElementById('tier-0').className = "p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 shadow-md scale-[1.02] transition-all";
+            } else if (total <= 3) {
+                banner.className = "rounded-3xl p-6 text-white bg-gradient-to-br from-amber-400 to-orange-500 shadow-xl transition-all duration-500";
+                badge.className = "inline-block mt-1 text-xl sm:text-2xl font-black bg-white text-amber-700 px-4 py-1.5 rounded-2xl shadow";
+                badge.textContent = "SGA-A 輕度營養不良";
+                advice.textContent = "針對疾病症狀、或檢驗值，對病患及家屬進行衛教。";
+                floatGrade.textContent = "SGA-A 輕度營養不良";
+                floatGrade.className = "hidden sm:inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40";
+                floatDot.className = "w-3.5 h-3.5 rounded-full bg-amber-400 animate-ping";
+                document.getElementById('tier-1').className = "p-3.5 rounded-2xl border-2 border-amber-500 bg-amber-50 shadow-md scale-[1.02] transition-all";
+            } else if (total <= 8) {
+                banner.className = "rounded-3xl p-6 text-white bg-gradient-to-br from-orange-500 to-rose-500 shadow-xl transition-all duration-500";
+                badge.className = "inline-block mt-1 text-xl sm:text-2xl font-black bg-white text-orange-700 px-4 py-1.5 rounded-2xl shadow";
+                badge.textContent = "SGA-B 中度營養不良";
+                advice.textContent = "需要醫師、護理師和營養師的介入，來矯正疾病症狀。";
+                floatGrade.textContent = "SGA-B 中度營養不良";
+                floatGrade.className = "hidden sm:inline-block text-xs font-bold px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/40";
+                floatDot.className = "w-3.5 h-3.5 rounded-full bg-orange-400 animate-ping";
+                document.getElementById('tier-2').className = "p-3.5 rounded-2xl border-2 border-orange-500 bg-orange-50 shadow-md scale-[1.02] transition-all";
+            } else {
+                banner.className = "rounded-3xl p-6 text-white bg-gradient-to-br from-rose-600 via-red-600 to-purple-700 shadow-xl transition-all duration-500";
+                badge.className = "inline-block mt-1 text-xl sm:text-2xl font-black bg-white text-rose-700 px-4 py-1.5 rounded-2xl shadow";
+                badge.textContent = "SGA-C 嚴重營養不良";
+                advice.textContent = "顯示目前病患急迫需要營養的介入（建議立即照會營養師擬定積極營養支持計畫）。";
+                floatGrade.textContent = "SGA-C 嚴重營養不良";
+                floatGrade.className = "hidden sm:inline-block text-xs font-bold px-3 py-1 rounded-full bg-rose-500/30 text-rose-300 border border-rose-500/50";
+                floatDot.className = "w-3.5 h-3.5 rounded-full bg-rose-500 animate-ping";
+                document.getElementById('tier-3').className = "p-3.5 rounded-2xl border-2 border-rose-600 bg-rose-50 shadow-md scale-[1.02] transition-all";
+            }
+        }
+
+        function updateCharts(a1, a2, a3, a4, b, c, d) {
+            const barCtx = document.getElementById('barChart').getContext('2d');
+            const radarCtx = document.getElementById('radarChart').getContext('2d');
+
+            const labels = ['A1體重', 'A2攝食', 'A3症狀', 'A4活動', 'B疾病', 'C壓力', 'D體檢'];
+            const dataValues = [a1, a2, a3, a4, b, c, d];
+
+            if (barChartInstance) {
+                barChartInstance.data.datasets[0].data = dataValues;
+                barChartInstance.update();
+            } else {
+                barChartInstance = new Chart(barCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: '各項得分',
+                            data: dataValues,
+                            backgroundColor: [
+                                'rgba(255, 99, 132, 0.8)',
+                                'rgba(255, 159, 64, 0.8)',
+                                'rgba(16, 185, 129, 0.8)',
+                                'rgba(99, 102, 241, 0.8)',
+                                'rgba(14, 165, 233, 0.8)',
+                                'rgba(217, 70, 239, 0.8)',
+                                'rgba(139, 92, 246, 0.8)'
+                            ],
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                        }
+                    }
+                });
+            }
+
+            if (radarChartInstance) {
+                radarChartInstance.data.datasets[0].data = [a1+a2, a3, a4, b, c, d];
+                radarChartInstance.update();
+            } else {
+                radarChartInstance = new Chart(radarCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['體重與攝食', '腸胃症狀', '活動力', '疾病需求', '代謝壓力', '身體檢查'],
+                        datasets: [{
+                            label: '風險分佈',
+                            data: [a1+a2, a3, a4, b, c, d],
+                            backgroundColor: 'rgba(244, 63, 94, 0.25)',
+                            borderColor: 'rgb(244, 63, 94)',
+                            pointBackgroundColor: 'rgb(244, 63, 94)',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            r: { beginAtZero: true, ticks: { display: false } }
+                        }
+                    }
+                });
+            }
+        }
+
+        function copyReport() {
+            const pId = document.getElementById('p-id').value || '未填寫';
+            const pName = document.getElementById('p-name').value || '未填寫';
+            const pCancer = document.getElementById('p-cancer').value || '未填寫';
+            const pAge = document.getElementById('p-age').value || '--';
+            const total = document.getElementById('total-score-display').textContent;
+            const grade = document.getElementById('sga-grade-badge').textContent.trim();
+            const advice = document.getElementById('clinical-advice').textContent.trim();
+            const notes = document.getElementById('custom-notes').value;
+
+            const reportText = `【PG-SGA 癌症病人整體營養評估報告】
+病歷號：${pId} ｜ 姓名：${pName} ｜ 年齡：${pAge}歲
+癌別診斷：${pCancer}
+----------------------------------------
+• A1 體重變化得分：${document.getElementById('score-a1').textContent} 分
+• A2 攝食情況得分：${document.getElementById('score-a2').textContent} 分
+• A3 腸胃症狀得分：${document.getElementById('score-a3').textContent} 分
+• A4 活動功能得分：${document.getElementById('score-a4').textContent} 分
+• B 疾病需求得分：${document.getElementById('score-b').textContent} 分
+• C 代謝壓力得分：${document.getElementById('score-c').textContent} 分
+• D 身體檢查得分：${document.getElementById('score-d').textContent} 分
+----------------------------------------
+★ PG-SGA 總得分：${total} 分
+★ 營養狀況分級：${grade}
+★ 臨床介入建議：${advice}
+${notes ? `★ 個別化備註：${notes}` : ''}`;
+
+            const textArea = document.createElement("textarea");
+            textArea.value = reportText;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+
+            showToast("已成功複製完整 PG-SGA 評估報告！");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 3500);
+        }
+
+        function resetForm() {
+            document.querySelectorAll('input[type="text"], input[type="number"], input[type="date"], textarea').forEach(el => el.value = '');
+            document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
+            document.querySelector('.b-item').checked = true;
+            document.querySelector('input[name="subacute"][value="0"]').checked = true;
+            document.querySelector('input[name="acute"][value="0"]').checked = true;
+            document.querySelector('input[name="a4"][value="0"]').checked = true;
+            document.querySelector('input[name="c-stress"][value="0"]').checked = true;
+            document.querySelector('input[name="d-total"][value="0"]').checked = true;
+            document.getElementById('disp-bmi').textContent = '--';
+            document.getElementById('disp-1m-pct').textContent = '--';
+            document.getElementById('disp-6m-pct').textContent = '--';
+            document.getElementById('subacute-badge').textContent = '自動判定：0 分';
+            updateScores();
+            showToast("表單已重置為預設狀態");
+        }
+
+        window.onload = function() {
+            loadGasUrl();
+            updateScores();
+        };
+    </script>
+</body>
+</html>
