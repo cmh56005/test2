@@ -961,11 +961,18 @@
         let subDScores = { fat: 0, muscle: 0, fluid: 0 };
         let currentStageMode = 'inpatient';
 
-        // 讀取已儲存的 Google Apps Script URL
+        // ★ 請將下方引號內的文字，替換成您部署後複製的 Google Apps Script 網址（結尾為 /exec）
+        // 填好並存檔後，以後打開網頁就會自動連結，再也不會跳出設定視窗！
+        const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzeeiBY_1inlTrzaIrImFQbmGaH_haU9wOWUFDDkH3x-IePCa4VXAc2YovEOA8dcMZgFA/exec";
+
+        // 讀取 Google Apps Script URL（優先使用瀏覽器記憶，否則使用上方內建的預設網址）
         function loadGasUrl() {
             const savedUrl = localStorage.getItem('pg_sga_gas_url');
-            if (savedUrl) {
-                document.getElementById('gas-url-input').value = savedUrl;
+            const isValidDefault = DEFAULT_GAS_URL && !DEFAULT_GAS_URL.includes("請貼上您的網址");
+            const activeUrl = savedUrl || (isValidDefault ? DEFAULT_GAS_URL : "");
+
+            if (activeUrl) {
+                document.getElementById('gas-url-input').value = activeUrl;
                 document.getElementById('gas-status-text').textContent = "已連結試算表 ✓";
             }
         }
@@ -989,7 +996,8 @@
 
         // 傳送評估資料至 Google 試算表
         async function syncToGoogleSheet() {
-            const gasUrl = localStorage.getItem('pg_sga_gas_url');
+            const isValidDefault = DEFAULT_GAS_URL && !DEFAULT_GAS_URL.includes("請貼上您的網址");
+            const gasUrl = localStorage.getItem('pg_sga_gas_url') || (isValidDefault ? DEFAULT_GAS_URL : "");
             if (!gasUrl) {
                 toggleGasModal();
                 showToast("💡 請先貼上您的 Google Apps Script 網址！");
