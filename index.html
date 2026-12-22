@@ -1176,9 +1176,6 @@
             const selectedSourceEl = document.querySelector('input[name="patient-source"]:checked');
             const patientSource = selectedSourceEl ? selectedSourceEl.value : '';
 
-            const a2CompareEl = document.querySelector('input[name="a2-compare"]:checked');
-            const a2CurrentEl = document.querySelector('input[name="a2-current"]:checked');
-
             const payload = {
                 timepoint: timepoint,
                 pId: document.getElementById('p-id').value,
@@ -1194,10 +1191,6 @@
                 calPct: document.getElementById('cal-pct').value,
                 proPct: document.getElementById('pro-pct').value,
                 scoreA1: parseInt(document.getElementById('score-a1').textContent),
-                a2CompareLabel: a2CompareEl ? a2CompareEl.value : '',
-                a2CompareScore: a2CompareEl ? parseInt(a2CompareEl.dataset.score, 10) : '',
-                a2CurrentLabel: a2CurrentEl ? a2CurrentEl.value : '',
-                a2CurrentScore: a2CurrentEl ? parseInt(a2CurrentEl.dataset.score, 10) : '',
                 scoreA2: parseInt(document.getElementById('score-a2').textContent),
                 scoreA3: parseInt(document.getElementById('score-a3').textContent),
                 scoreA4: parseInt(document.getElementById('score-a4').textContent),
