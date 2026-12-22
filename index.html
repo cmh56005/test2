@@ -301,11 +301,11 @@
                     <label class="block text-xs font-bold text-slate-500">病人來源</label>
                     <div class="flex items-center gap-3">
                         <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 hover:border-rose-300 cursor-pointer transition-all select-none">
-                            <input type="checkbox" id="source-outpatient" name="patient-source" value="門診" class="w-4 h-4 text-rose-500 border-slate-300 rounded focus:ring-rose-400 cursor-pointer">
+                            <input type="checkbox" id="source-outpatient" name="patient-source" value="門診" onchange="selectPatientSource(this)" class="w-4 h-4 text-rose-500 border-slate-300 rounded focus:ring-rose-400 cursor-pointer">
                             <span class="text-sm font-medium text-slate-700">門診</span>
                         </label>
                         <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 hover:border-rose-300 cursor-pointer transition-all select-none">
-                            <input type="checkbox" id="source-inpatient" name="patient-source" value="住院" class="w-4 h-4 text-rose-500 border-slate-300 rounded focus:ring-rose-400 cursor-pointer">
+                            <input type="checkbox" id="source-inpatient" name="patient-source" value="住院" onchange="selectPatientSource(this)" class="w-4 h-4 text-rose-500 border-slate-300 rounded focus:ring-rose-400 cursor-pointer">
                             <span class="text-sm font-medium text-slate-700">住院</span>
                         </label>
                     </div>
@@ -1173,9 +1173,8 @@
                 ? document.getElementById('p-timepoint').value 
                 : document.getElementById('p-out-timepoint').value;
 
-            const patientSources = Array.from(document.querySelectorAll('input[name="patient-source"]:checked'))
-                .map(el => el.value)
-                .join('、');
+            const selectedSourceEl = document.querySelector('input[name="patient-source"]:checked');
+            const patientSource = selectedSourceEl ? selectedSourceEl.value : '';
 
             const a2CompareEl = document.querySelector('input[name="a2-compare"]:checked');
             const a2CurrentEl = document.querySelector('input[name="a2-current"]:checked');
@@ -1184,7 +1183,7 @@
                 timepoint: timepoint,
                 pId: document.getElementById('p-id').value,
                 pName: document.getElementById('p-name').value,
-                pSource: patientSources,
+                pSource: patientSource,
                 visitDate: document.getElementById('p-visit-date').value,
                 pGender: document.getElementById('p-gender').value,
                 pAge: document.getElementById('p-age').value,
@@ -1269,65 +1268,55 @@
             updateScores();
         }
 
-        // 解析西元或民國日期字串，並精準計算實歲（判斷當年度是否已過生日）
+        // 病人來源單選控制（保留原本勾選外觀，避免同時勾選門診與住院，且允許取消選取保持空白）
+        function selectPatientSource(checkbox) {
+            if (checkbox.checked) {
+                document.querySelectorAll('input[name="patient-source"]').forEach(el => {
+                    if (el !== checkbox) el.checked = false;
+                });
+            }
+        }
+
+        // 由出生日期自動計算實歲（支援西元與民國格式）
         function calculateAgeFromDob() {
             const dobInput = document.getElementById('p-dob');
             const ageInput = document.getElementById('p-age');
-            const rawVal = (dobInput.value || '').trim();
+            const raw = dobInput ? dobInput.value.trim() : '';
 
-            // 若清除出生日期，同步清空年齡並取消 >65歲勾選
-            if (!rawVal) {
+            if (!raw) {
                 ageInput.value = '';
                 checkAgeBonus();
                 return;
             }
 
-            let birthYear = null, birthMonth = null, birthDay = null;
+            let year = null, month = null, day = null;
+            const westMatch = raw.match(/(\d{4})[\/\-年](\d{1,2})[\/\-月](\d{1,2})/);
+            const rocMatch = raw.match(/(?:民國)?\s*(\d{1,3})[\/\-年](\d{1,2})[\/\-月](\d{1,2})/);
 
-            // 格式1：西元年月日 (例如 1960/05/20 或 1960-05-20 或 1960/05/20 (民國049年))
-            const westernMatch = rawVal.match(/(\d{4})[\/\-年](\d{1,2})[\/\-月](\d{1,2})/);
-            if (westernMatch) {
-                birthYear = parseInt(westernMatch[1], 10);
-                birthMonth = parseInt(westernMatch[2], 10);
-                birthDay = parseInt(westernMatch[3], 10);
-            } else {
-                // 格式2：民國年月日 (例如 049/05/20、49-5-20、民國49年5月20日)
-                const rocMatch = rawVal.match(/(?:民國)?\s*(\d{2,3})[\/\-年](\d{1,2})[\/\-月](\d{1,2})/);
-                if (rocMatch) {
-                    birthYear = parseInt(rocMatch[1], 10) + 1911;
-                    birthMonth = parseInt(rocMatch[2], 10);
-                    birthDay = parseInt(rocMatch[3], 10);
-                }
+            if (westMatch) {
+                year = parseInt(westMatch[1], 10);
+                month = parseInt(westMatch[2], 10);
+                day = parseInt(westMatch[3], 10);
+            } else if (rocMatch) {
+                year = parseInt(rocMatch[1], 10) + 1911;
+                month = parseInt(rocMatch[2], 10);
+                day = parseInt(rocMatch[3], 10);
             }
 
-            if (birthYear && birthMonth && birthDay) {
-                const today = new Date();
-                const birthDate = new Date(birthYear, birthMonth - 1, birthDay);
-
-                // 驗證是否為合法日期
-                if (
-                    birthDate.getFullYear() === birthYear &&
-                    birthDate.getMonth() === birthMonth - 1 &&
-                    birthDate.getDate() === birthDay
-                ) {
-                    let age = today.getFullYear() - birthYear;
-                    const monthDiff = (today.getMonth() + 1) - birthMonth;
-                    const dayDiff = today.getDate() - birthDay;
-
-                    // 尚未過生日則減 1 歲
-                    if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
-                        age--;
-                    }
-
-                    // 避免未來日期出現負數年齡
-                    ageInput.value = age >= 0 ? age : 0;
-                    checkAgeBonus();
-                    return;
-                }
+            if (!year || !month || !day) {
+                ageInput.value = '';
+                checkAgeBonus();
+                return;
             }
 
-            // 格式不完整或無效時清空年齡
-            ageInput.value = '';
+            const today = new Date();
+            let age = today.getFullYear() - year;
+            const hasHadBirthday =
+                (today.getMonth() + 1 > month) ||
+                (today.getMonth() + 1 === month && today.getDate() >= day);
+            if (!hasHadBirthday) age -= 1;
+
+            ageInput.value = age >= 0 ? age : '';
             checkAgeBonus();
         }
 
@@ -1352,7 +1341,7 @@
                 const pct1m = ((w1m - curr) / w1m) * 100;
                 el1m.textContent = pct1m > 0 ? `減少 ${pct1m.toFixed(1)}%` : `增加 ${Math.abs(pct1m).toFixed(1)}%`;
                 el1m.className = pct1m >= 2 ? "font-display font-bold text-sm text-rose-600" : "font-display font-bold text-sm text-emerald-600";
-                
+
                 if (pct1m >= 10) autoSubScore = 4;
                 else if (pct1m >= 5) autoSubScore = 3;
                 else if (pct1m >= 3) autoSubScore = 2;
@@ -1383,7 +1372,7 @@
 
             if (autoSubScore !== null) {
                 document.querySelectorAll('input[name="subacute"]').forEach(r => {
-                    if (parseInt(r.value) === autoSubScore) r.checked = true;
+                    if (parseInt(r.value, 10) === autoSubScore) r.checked = true;
                 });
                 document.getElementById('subacute-badge').textContent = `自動判定：${autoSubScore} 分`;
             }
@@ -1409,22 +1398,23 @@
             });
             const maxD = Math.max(subDScores.fat, subDScores.muscle, subDScores.fluid);
             document.querySelectorAll('input[name="d-total"]').forEach(r => {
-                if (parseInt(r.value) === maxD) r.checked = true;
+                if (parseInt(r.value, 10) === maxD) r.checked = true;
             });
             updateScores();
         }
 
         function updateScores() {
-            const subacute = parseInt(document.querySelector('input[name="subacute"]:checked')?.value || 0);
-            const acute = parseInt(document.querySelector('input[name="acute"]:checked')?.value || 0);
+            const subacute = parseInt(document.querySelector('input[name="subacute"]:checked')?.value || 0, 10);
+            const acute = parseInt(document.querySelector('input[name="acute"]:checked')?.value || 0, 10);
             const scoreA1 = subacute + acute;
             document.getElementById('score-a1').textContent = scoreA1;
 
-            const a2CompareSelected = document.querySelector('input[name="a2-compare"]:checked');
-            const a2CurrentSelected = document.querySelector('input[name="a2-current"]:checked');
-            const scoreA2Compare = a2CompareSelected ? parseInt(a2CompareSelected.dataset.score, 10) : 0;
-            const scoreA2Current = a2CurrentSelected ? parseInt(a2CurrentSelected.dataset.score, 10) : 0;
-            const scoreA2 = scoreA2Compare + scoreA2Current;
+            // A2 總得分 = 項目一(最近幾個月食物攝取量與平常比較) + 項目二(目前進食情況)
+            const a2CompareEl = document.querySelector('input[name="a2-compare"]:checked');
+            const a2CurrentEl = document.querySelector('input[name="a2-current"]:checked');
+            const a2CompareScore = a2CompareEl ? parseInt(a2CompareEl.dataset.score, 10) : 0;
+            const a2CurrentScore = a2CurrentEl ? parseInt(a2CurrentEl.dataset.score, 10) : 0;
+            const scoreA2 = a2CompareScore + a2CurrentScore;
             document.getElementById('score-a2').textContent = scoreA2;
 
             let scoreA3 = 0;
@@ -1432,26 +1422,26 @@
             if (checkedA3.length > 0) {
                 document.getElementById('a3-none').checked = false;
                 checkedA3.forEach(item => {
-                    scoreA3 += parseInt(item.dataset.score);
+                    scoreA3 += parseInt(item.dataset.score, 10);
                 });
             }
             document.getElementById('score-a3').textContent = scoreA3;
 
-            const scoreA4 = parseInt(document.querySelector('input[name="a4"]:checked')?.value || 0);
+            const scoreA4 = parseInt(document.querySelector('input[name="a4"]:checked')?.value || 0, 10);
             document.getElementById('score-a4').textContent = scoreA4;
 
             const totalA = scoreA1 + scoreA2 + scoreA3 + scoreA4;
 
             let scoreB = 0;
             document.querySelectorAll('.b-item:checked').forEach(item => {
-                scoreB += parseInt(item.dataset.score);
+                scoreB += parseInt(item.dataset.score, 10);
             });
             document.getElementById('score-b').textContent = scoreB;
 
-            const scoreC = parseInt(document.querySelector('input[name="c-stress"]:checked')?.value || 0);
+            const scoreC = parseInt(document.querySelector('input[name="c-stress"]:checked')?.value || 0, 10);
             document.getElementById('score-c').textContent = scoreC;
 
-            const scoreD = parseInt(document.querySelector('input[name="d-total"]:checked')?.value || 0);
+            const scoreD = parseInt(document.querySelector('input[name="d-total"]:checked')?.value || 0, 10);
             document.getElementById('score-d').textContent = scoreD;
 
             const grandTotal = totalA + scoreB + scoreC + scoreD;
@@ -1560,7 +1550,7 @@
             }
 
             if (radarChartInstance) {
-                radarChartInstance.data.datasets[0].data = [a1+a2, a3, a4, b, c, d];
+                radarChartInstance.data.datasets[0].data = [a1 + a2, a3, a4, b, c, d];
                 radarChartInstance.update();
             } else {
                 radarChartInstance = new Chart(radarCtx, {
@@ -1569,7 +1559,7 @@
                         labels: ['體重與攝食', '腸胃症狀', '活動力', '疾病需求', '代謝壓力', '身體檢查'],
                         datasets: [{
                             label: '風險分佈',
-                            data: [a1+a2, a3, a4, b, c, d],
+                            data: [a1 + a2, a3, a4, b, c, d],
                             backgroundColor: 'rgba(244, 63, 94, 0.25)',
                             borderColor: 'rgb(244, 63, 94)',
                             pointBackgroundColor: 'rgb(244, 63, 94)',
@@ -1588,89 +1578,19 @@
             }
         }
 
-        function copyReport() {
-            const pId = document.getElementById('p-id').value || '未填寫';
-            const pName = document.getElementById('p-name').value || '未填寫';
-            const pSource = Array.from(document.querySelectorAll('input[name="patient-source"]:checked'))
-                .map(el => el.value)
-                .join('、') || '未勾選';
-            const visitDate = document.getElementById('p-visit-date').value || '未填寫';
-            const pCancer = document.getElementById('p-cancer').value || '未填寫';
-            const pAge = document.getElementById('p-age').value || '--';
-            const total = document.getElementById('total-score-display').textContent;
-            const grade = document.getElementById('sga-grade-badge').textContent.trim();
-            const advice = document.getElementById('clinical-advice').textContent.trim();
-            const notes = document.getElementById('custom-notes').value;
-
-            const reportText = `【PG-SGA 癌症病人整體營養評估報告】
-病歷號：${pId} ｜ 姓名：${pName} ｜ 年齡：${pAge}歲 ｜ 病人來源：${pSource}
-訪視日期：${visitDate} ｜ 癌別診斷：${pCancer}
-• A1 體重變化得分：${document.getElementById('score-a1').textContent} 分
-• A2 攝食情況得分：${document.getElementById('score-a2').textContent} 分
-• A3 腸胃症狀得分：${document.getElementById('score-a3').textContent} 分
-• A4 活動功能得分：${document.getElementById('score-a4').textContent} 分
-• B 疾病需求得分：${document.getElementById('score-b').textContent} 分
-• C 代謝壓力得分：${document.getElementById('score-c').textContent} 分
-• D 身體檢查得分：${document.getElementById('score-d').textContent} 分
-----------------------------------------
-★ PG-SGA 總得分：${total} 分
-★ 營養狀況分級：${grade}
-★ 臨床介入建議：${advice}
-${notes ? `★ 個別化備註：${notes}` : ''}`;
-
-            const textArea = document.createElement("textarea");
-            textArea.value = reportText;
-            document.body.appendChild(textArea);
-            textArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textArea);
-
-            showToast("已成功複製完整 PG-SGA 評估報告！");
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            toast.classList.remove('translate-x-full', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-x-full', 'opacity-0');
-            }, 3500);
-        }
-
-        function resetForm() {
-            document.querySelectorAll('input[type="text"], input[type="number"], input[type="date"], textarea').forEach(el => el.value = '');
-            document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
-            document.querySelectorAll('input[name="a2-compare"], input[name="a2-current"]').forEach(el => el.checked = false);
-            document.querySelector('.b-item').checked = true;
-            document.querySelector('input[name="subacute"][value="0"]').checked = true;
-            document.querySelector('input[name="acute"][value="0"]').checked = true;
-            document.querySelector('input[name="a4"][value="0"]').checked = true;
-            document.querySelector('input[name="c-stress"][value="0"]').checked = true;
-            document.querySelector('input[name="d-total"][value="0"]').checked = true;
-            document.getElementById('disp-bmi').textContent = '--';
-            document.getElementById('disp-1m-pct').textContent = '--';
-            document.getElementById('disp-6m-pct').textContent = '--';
-            document.getElementById('subacute-badge').textContent = '自動判定：0 分';
-            updateScores();
-            showToast("表單已重置為預設狀態");
-        }
-
-        // ==========================================
-        // 民國/西元 雙顯行事曆選擇器核心邏輯
-        // ==========================================
         let activeDateInput = null;
         let dpCurrentYear = new Date().getFullYear();
         let dpCurrentMonth = new Date().getMonth();
 
         function initRocYearSelect() {
             const yearSelect = document.getElementById('roc-dp-year');
+            if (!yearSelect) return;
             yearSelect.innerHTML = '';
-            // 支援民國 1 年 (1912) 至 民國 139 年 (2050)
-            for (let y = 1912; y <= 2050; y++) {
-                const rocY = String(y - 1911).padStart(3, '0');
+            for (let y = 2050; y >= 1912; y--) {
+                const rocYear = String(y - 1911).padStart(3, '0');
                 const opt = document.createElement('option');
                 opt.value = y;
-                opt.textContent = `${rocY}年 [${y}]`;
+                opt.textContent = `${rocYear}年 [${y}]`;
                 yearSelect.appendChild(opt);
             }
         }
@@ -1794,6 +1714,75 @@ ${notes ? `★ 個別化備註：${notes}` : ''}`;
                 popup.classList.add('hidden');
             }
         });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 3500);
+        }
+
+        function copyReport() {
+            const pId = document.getElementById('p-id').value || '未填寫';
+            const pName = document.getElementById('p-name').value || '未填寫';
+            const pCancer = document.getElementById('p-cancer').value || '未填寫';
+            const pAge = document.getElementById('p-age').value || '--';
+            const selectedSourceEl = document.querySelector('input[name="patient-source"]:checked');
+            const pSource = selectedSourceEl ? selectedSourceEl.value : '未填寫';
+            const visitDate = document.getElementById('p-visit-date').value || '未填寫';
+            const total = document.getElementById('total-score-display').textContent;
+            const grade = document.getElementById('sga-grade-badge').textContent.trim();
+            const advice = document.getElementById('clinical-advice').textContent.trim();
+            const notes = document.getElementById('custom-notes').value;
+
+            const reportText = `【PG-SGA 癌症病人整體營養評估報告】
+病歷號：${pId} ｜ 姓名：${pName} ｜ 年齡：${pAge}歲
+病人來源：${pSource} ｜ 訪視日期：${visitDate}
+癌別診斷：${pCancer}
+----------------------------------------
+• A1 體重變化得分：${document.getElementById('score-a1').textContent} 分
+• A2 攝食情況得分：${document.getElementById('score-a2').textContent} 分
+• A3 腸胃症狀得分：${document.getElementById('score-a3').textContent} 分
+• A4 活動功能得分：${document.getElementById('score-a4').textContent} 分
+• B 疾病需求得分：${document.getElementById('score-b').textContent} 分
+• C 代謝壓力得分：${document.getElementById('score-c').textContent} 分
+• D 身體檢查得分：${document.getElementById('score-d').textContent} 分
+----------------------------------------
+★ PG-SGA 總得分：${total} 分
+★ 營養狀況分級：${grade}
+★ 臨床介入建議：${advice}
+${notes ? `★ 個別化備註：${notes}` : ''}`;
+
+            const textArea = document.createElement("textarea");
+            textArea.value = reportText;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+
+            showToast("已成功複製完整 PG-SGA 評估報告！");
+        }
+
+        function resetForm() {
+            document.querySelectorAll('input[type="text"], input[type="number"], input[type="date"], textarea').forEach(el => el.value = '');
+            document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[name="a2-compare"], input[name="a2-current"]').forEach(el => el.checked = false);
+            document.querySelector('.b-item').checked = true;
+            document.querySelector('input[name="subacute"][value="0"]').checked = true;
+            document.querySelector('input[name="acute"][value="0"]').checked = true;
+            document.querySelector('input[name="a4"][value="0"]').checked = true;
+            document.querySelector('input[name="c-stress"][value="0"]').checked = true;
+            document.querySelector('input[name="d-total"][value="0"]').checked = true;
+            document.getElementById('p-timepoint').value = 'T1';
+            document.getElementById('disp-bmi').textContent = '--';
+            document.getElementById('disp-1m-pct').textContent = '--';
+            document.getElementById('disp-6m-pct').textContent = '--';
+            document.getElementById('subacute-badge').textContent = '自動判定：0 分';
+            updateScores();
+            showToast("表單已重置為預設狀態");
+        }
 
         window.onload = function() {
             initRocYearSelect();
