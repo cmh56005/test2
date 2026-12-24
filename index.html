@@ -270,7 +270,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
                     <label class="block text-xs font-bold text-slate-500 mb-1">病歷號</label>
-                    <input type="text" id="p-id" placeholder="例：12345678" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-200 outline-none transition-all">
+                    <input type="text" id="p-id" oninput="debouncedFetchHistory()" onblur="fetchPatientHistory()" placeholder="例：12345678" class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 focus:border-rose-400 focus:ring-2 focus:ring-rose-200 outline-none transition-all">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-500 mb-1">姓名</label>
@@ -378,30 +378,28 @@
                 </div>
             </div>
 
-            <!-- 達建議量% 紀錄區 -->
-            <div class="mt-4 bg-gradient-to-r from-orange-50 to-amber-50 p-3.5 rounded-2xl border border-orange-100 flex flex-wrap items-center gap-4">
+            <!-- 營養攝取達建議量 -->
+            <div class="mt-4 pt-3 border-t border-slate-200/70 flex flex-wrap items-center gap-4 bg-orange-50/70 px-4 py-2.5 rounded-2xl border border-orange-100">
                 <span class="text-xs font-bold text-orange-700 flex items-center gap-1">
                     <i data-lucide="flame" class="w-4 h-4"></i> 營養攝取達建議量 %：
                 </span>
                 <div class="flex items-center gap-2 text-xs">
-                    <span class="font-semibold text-slate-600">熱量達成率：</span>
-                    <input type="number" id="cal-pct" min="0" max="200" placeholder="%" class="w-20 px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-center font-bold text-orange-600">
-                    <span>%</span>
+                    <label class="font-medium text-slate-600">熱量達成率：</label>
+                    <input type="number" id="cal-pct" placeholder="%" class="w-20 px-2 py-1 rounded-lg bg-white border border-orange-200 text-center outline-none"> %
                 </div>
                 <div class="flex items-center gap-2 text-xs">
-                    <span class="font-semibold text-slate-600">蛋白質達成率：</span>
-                    <input type="number" id="pro-pct" min="0" max="200" placeholder="%" class="w-20 px-2.5 py-1 rounded-lg bg-white border border-orange-200 text-center font-bold text-orange-600">
-                    <span>%</span>
+                    <label class="font-medium text-slate-600">蛋白質達成率：</label>
+                    <input type="number" id="pro-pct" placeholder="%" class="w-20 px-2 py-1 rounded-lg bg-white border border-orange-200 text-center outline-none"> %
                 </div>
             </div>
         </section>
 
-        <!-- 主要評估網格 -->
+        <!-- 評估核心區塊：雙欄排版 -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            
-            <!-- 左欄 (7/12)：A. 病患自評項目 (A1 ~ A4) -->
+
+            <!-- 左欄 (7/12)：病患自評區 (A1 - A4) -->
             <div class="lg:col-span-7 space-y-6">
-                
+
                 <!-- A1. 體重變化 -->
                 <section class="glass-card rounded-3xl p-6 relative overflow-hidden">
                     <div class="absolute top-0 right-0 bg-gradient-to-bl from-rose-500 to-orange-400 text-white px-4 py-1.5 rounded-bl-2xl font-display font-bold text-sm shadow">
@@ -413,21 +411,21 @@
                     </h3>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-                        <div class="bg-white/70 p-3 rounded-2xl border border-slate-100">
-                            <label class="block text-xs font-bold text-slate-500 mb-1">身高 (cm)</label>
-                            <input type="number" id="w-height" step="0.1" placeholder="cm" oninput="calcWeight()" class="w-full text-base font-bold text-slate-800 bg-transparent border-b border-slate-300 focus:border-rose-500 outline-none">
+                        <div class="bg-white/70 p-2.5 rounded-2xl border border-slate-100">
+                            <label class="block text-[11px] font-bold text-slate-500">身高 (cm)</label>
+                            <input type="number" id="w-height" oninput="calcWeight()" placeholder="cm" class="w-full font-display font-bold text-lg text-slate-700 bg-transparent outline-none border-b border-slate-300 focus:border-rose-400">
                         </div>
-                        <div class="bg-rose-50/70 p-3 rounded-2xl border border-rose-100">
-                            <label class="block text-xs font-bold text-rose-600 mb-1">目前體重 (kg)</label>
-                            <input type="number" id="w-current" step="0.1" placeholder="kg" oninput="calcWeight()" class="w-full text-base font-bold text-rose-700 bg-transparent border-b border-rose-300 focus:border-rose-500 outline-none">
+                        <div class="bg-rose-50/70 p-2.5 rounded-2xl border border-rose-100">
+                            <label class="block text-[11px] font-bold text-rose-600">目前體重 (kg)</label>
+                            <input type="number" id="w-current" oninput="calcWeight()" placeholder="kg" class="w-full font-display font-bold text-lg text-rose-700 bg-transparent outline-none border-b border-rose-300 focus:border-rose-500">
                         </div>
-                        <div class="bg-white/70 p-3 rounded-2xl border border-slate-100">
-                            <label class="block text-xs font-bold text-slate-500 mb-1">1個月前體重</label>
-                            <input type="number" id="w-1m" step="0.1" placeholder="kg" oninput="calcWeight()" class="w-full text-base font-bold text-slate-800 bg-transparent border-b border-slate-300 focus:border-rose-500 outline-none">
+                        <div class="bg-white/70 p-2.5 rounded-2xl border border-slate-100">
+                            <label class="block text-[11px] font-bold text-slate-500">1個月前體重</label>
+                            <input type="number" id="w-1m" oninput="calcWeight()" placeholder="kg" class="w-full font-display font-bold text-lg text-slate-700 bg-transparent outline-none border-b border-slate-300 focus:border-rose-400">
                         </div>
-                        <div class="bg-white/70 p-3 rounded-2xl border border-slate-100">
-                            <label class="block text-xs font-bold text-slate-500 mb-1">6個月前體重</label>
-                            <input type="number" id="w-6m" step="0.1" placeholder="kg" oninput="calcWeight()" class="w-full text-base font-bold text-slate-800 bg-transparent border-b border-slate-300 focus:border-rose-500 outline-none">
+                        <div class="bg-white/70 p-2.5 rounded-2xl border border-slate-100">
+                            <label class="block text-[11px] font-bold text-slate-500">6個月前體重</label>
+                            <input type="number" id="w-6m" oninput="calcWeight()" placeholder="kg" class="w-full font-display font-bold text-lg text-slate-700 bg-transparent outline-none border-b border-slate-300 focus:border-rose-400">
                         </div>
                     </div>
 
@@ -466,8 +464,8 @@
 
                     <div>
                         <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-bold text-slate-600">2. Sub-acute體重(Sub-acute)  (優先採計1個月；無資料則採6個月)：</span>
-                            <span id="subacute-badge" class="text-xs bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full font-bold">自動判定：0 分</span>
+                            <span class="text-xs font-bold text-slate-600">2. 體重改變(Sub-acute) (優先採計得分高)：</span>
+                            <span id="subacute-badge" class="text-xs bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full font-bold">尚無資料</span>
                         </div>
                         <div class="grid grid-cols-5 gap-1.5 text-center text-xs">
                             <label class="custom-option cursor-pointer">
@@ -511,14 +509,14 @@
 
                 <!-- A2. 攝食情況 -->
                 <section class="glass-card rounded-3xl p-6 relative overflow-hidden">
-                    <div class="absolute top-0 right-0 bg-gradient-to-bl from-amber-500 to-yellow-400 text-white px-4 py-1.5 rounded-bl-2xl font-display font-bold text-sm shadow">
-                        A2 得分：<span id="score-a2" class="text-lg">0</span> 分
+                    <div id="a2-score-badge" class="absolute top-0 right-0 bg-gradient-to-bl from-amber-500 to-yellow-400 text-white px-4 py-1.5 rounded-bl-2xl font-display font-bold text-sm shadow">
+                        A2 得分：<span id="score-a2" class="text-lg">尚未評估</span><span id="score-a2-unit" class="hidden"> 分</span>
                     </div>
                     <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-1">
                         <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center font-black">A2</span>
                         攝食情況 (Food Intake)
                     </h3>
-                    <p class="text-xs text-slate-500 mb-4">請分別選擇兩個項目的進食情況，系統將自動採計各項分數並加總，作為 A2 最終得分（0～5分）。</p>
+                    <p class="text-xs text-slate-500 mb-4">請分別選擇兩個項目的進食情況，系統將自動採計各項分數，並取最高分作為 A2 最終得分（0～4分）。</p>
 
                     <div class="space-y-3">
                         <div class="text-xs font-bold text-slate-600">最近幾個月食物攝取量與平常比較：</div>
@@ -580,51 +578,51 @@
 
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs sm:text-sm">
                         <label class="custom-option cursor-pointer">
-                            <input type="checkbox" id="a3-none" class="hidden" onchange="toggleNoSymptoms(this)">
+                            <input type="checkbox" id="a3-none" value="沒有問題" class="hidden" onchange="toggleNoSymptoms(this)">
                             <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">✨ 沒有問題 (0分)</div>
                         </label>
                         <label class="custom-option cursor-pointer">
-                            <input type="checkbox" class="a3-item hidden" data-score="3" onchange="updateScores()">
+                            <input type="checkbox" class="a3-item hidden" value="沒食慾／不想吃" data-score="3" onchange="updateScores()">
                             <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">😞 沒食慾/不想吃 (+3)</div>
                         </label>
                         <label class="custom-option cursor-pointer">
-                            <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                            <input type="checkbox" class="a3-item hidden" value="噁心" data-score="1" onchange="updateScores()">
                             <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🤢 噁心 (+1)</div>
                         </label>
                         <label class="custom-option cursor-pointer">
-                            <input type="checkbox" class="a3-item hidden" data-score="3" onchange="updateScores()">
+                            <input type="checkbox" class="a3-item hidden" value="嘔吐" data-score="3" onchange="updateScores()">
                             <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🤮 嘔吐 (+3)</div>
                         </label>
                         <label class="custom-option cursor-pointer">
-                            <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                            <input type="checkbox" class="a3-item hidden" value="便秘" data-score="1" onchange="updateScores()">
                             <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">😣 便秘 (+1)</div>
                         </label>
                         <label class="custom-option cursor-pointer">
-                            <input type="checkbox" class="a3-item hidden" data-score="3" onchange="updateScores()">
+                            <input type="checkbox" class="a3-item hidden" value="腹瀉" data-score="3" onchange="updateScores()">
                             <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🚽 腹瀉 (+3)</div>
                         </label>
                         <label class="custom-option cursor-pointer">
-                            <input type="checkbox" class="a3-item hidden" data-score="2" onchange="updateScores()">
+                            <input type="checkbox" class="a3-item hidden" value="口痛／黏膜炎" data-score="2" onchange="updateScores()">
                             <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">👄 口痛/黏膜炎 (+2)</div>
                         </label>
                         <label class="custom-option cursor-pointer">
-                            <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                            <input type="checkbox" class="a3-item hidden" value="口乾" data-score="1" onchange="updateScores()">
                             <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🏜️ 口乾 (+1)</div>
                         </label>
                         <label class="custom-option cursor-pointer">
-                            <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                            <input type="checkbox" class="a3-item hidden" value="嗅覺困擾" data-score="1" onchange="updateScores()">
                             <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">👃 嗅覺困擾 (+1)</div>
                         </label>
                         <label class="custom-option cursor-pointer">
-                            <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                            <input type="checkbox" class="a3-item hidden" value="味覺改變／沒興趣" data-score="1" onchange="updateScores()">
                             <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">👅 味覺改變/沒興趣 (+1)</div>
                         </label>
                         <label class="custom-option cursor-pointer">
-                            <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                            <input type="checkbox" class="a3-item hidden" value="吞嚥困難" data-score="1" onchange="updateScores()">
                             <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🗣️ 吞嚥困難 (+1)</div>
                         </label>
                         <label class="custom-option cursor-pointer">
-                            <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                            <input type="checkbox" class="a3-item hidden" value="易飽脹" data-score="1" onchange="updateScores()">
                             <div class="p-2.5 rounded-xl border border-slate-200 bg-white transition-all">🎈 易飽脹 (+1)</div>
                         </label>
                     </div>
@@ -632,14 +630,14 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-xs sm:text-sm">
                         <div class="flex items-center gap-2 bg-white p-2 rounded-xl border border-slate-200">
                             <label class="custom-option cursor-pointer shrink-0">
-                                <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                                <input type="checkbox" id="a3-pain" class="a3-item hidden" value="疼痛" data-score="1" onchange="updateScores()">
                                 <div class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 transition-all">⚡ 疼痛 (+1)</div>
                             </label>
                             <input type="text" id="pain-site" placeholder="疼痛部位..." class="w-full text-xs outline-none bg-transparent">
                         </div>
                         <div class="flex items-center gap-2 bg-white p-2 rounded-xl border border-slate-200">
                             <label class="custom-option cursor-pointer shrink-0">
-                                <input type="checkbox" class="a3-item hidden" data-score="1" onchange="updateScores()">
+                                <input type="checkbox" id="a3-other" class="a3-item hidden" value="其他" data-score="1" onchange="updateScores()">
                                 <div class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 transition-all">💬 其他 (+1)</div>
                             </label>
                             <input type="text" id="other-symptom" placeholder="沮喪、牙齒或經濟..." class="w-full text-xs outline-none bg-transparent">
@@ -710,44 +708,58 @@
                         疾病與營養需求
                     </h3>
 
-                    <div class="grid grid-cols-2 gap-3 mb-4 bg-sky-50/70 p-3 rounded-2xl border border-sky-100">
+                    <div class="grid grid-cols-1 gap-3 mb-4 bg-sky-50/70 p-3.5 rounded-2xl border border-sky-100">
                         <div>
-                            <label class="block text-xs font-bold text-sky-800 mb-1">主要疾病階段 (Stage)</label>
-                            <div class="flex gap-1">
-                                <label class="custom-option-blue cursor-pointer flex-1 text-center">
-                                    <input type="radio" name="stage" value="Ⅰ" class="hidden">
-                                    <div class="py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold">Ⅰ</div>
+                            <label class="block text-xs font-bold text-sky-800 mb-1.5">主要疾病階段 (Stage)</label>
+                            <div class="grid grid-cols-5 gap-1.5">
+                                <label class="custom-option-blue cursor-pointer text-center">
+                                    <input type="radio" name="stage" value="I" onchange="handleStageChange()" class="hidden">
+                                    <div class="py-1.5 rounded-lg bg-white border border-sky-200 text-xs font-bold transition-all">I</div>
                                 </label>
-                                <label class="custom-option-blue cursor-pointer flex-1 text-center">
-                                    <input type="radio" name="stage" value="Ⅱ" class="hidden">
-                                    <div class="py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold">Ⅱ</div>
+                                <label class="custom-option-blue cursor-pointer text-center">
+                                    <input type="radio" name="stage" value="II" onchange="handleStageChange()" class="hidden">
+                                    <div class="py-1.5 rounded-lg bg-white border border-sky-200 text-xs font-bold transition-all">II</div>
                                 </label>
-                                <label class="custom-option-blue cursor-pointer flex-1 text-center">
-                                    <input type="radio" name="stage" value="Ⅲ" class="hidden">
-                                    <div class="py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold">Ⅲ</div>
+                                <label class="custom-option-blue cursor-pointer text-center">
+                                    <input type="radio" name="stage" value="III" onchange="handleStageChange()" class="hidden">
+                                    <div class="py-1.5 rounded-lg bg-white border border-sky-200 text-xs font-bold transition-all">III</div>
                                 </label>
-                                <label class="custom-option-blue cursor-pointer flex-1 text-center">
-                                    <input type="radio" name="stage" value="Ⅳ" class="hidden">
-                                    <div class="py-1 rounded-lg bg-white border border-sky-200 text-xs font-bold">Ⅳ</div>
+                                <label class="custom-option-blue cursor-pointer text-center">
+                                    <input type="radio" name="stage" value="IV" onchange="handleStageChange()" class="hidden">
+                                    <div class="py-1.5 rounded-lg bg-white border border-sky-200 text-xs font-bold transition-all">IV</div>
+                                </label>
+                                <label class="custom-option-blue cursor-pointer text-center">
+                                    <input type="radio" name="stage" value="其他" onchange="handleStageChange()" class="hidden">
+                                    <div class="py-1.5 rounded-lg bg-white border border-sky-200 text-xs font-bold transition-all">其他</div>
                                 </label>
                             </div>
+                            <input type="text" id="stage-other-input" placeholder="請輸入主要疾病階段其他補充說明..." class="hidden mt-2 w-full px-3 py-1.5 text-xs rounded-lg bg-white border border-sky-200 focus:border-sky-400 outline-none">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-sky-800 mb-1">治療方式</label>
-                            <div class="flex flex-wrap gap-1 text-[11px]">
+                            <label class="block text-xs font-bold text-sky-800 mb-1.5">治療方式（可複選，「無」為互斥選項）</label>
+                            <div class="flex flex-wrap gap-1.5 text-xs">
                                 <label class="custom-option-blue cursor-pointer">
-                                    <input type="checkbox" class="tx-item hidden" value="手術">
-                                    <div class="px-2 py-1 rounded-lg bg-white border border-sky-200">手術</div>
+                                    <input type="checkbox" id="tx-none" class="tx-item hidden" value="無" onchange="handleTreatmentChange(this)">
+                                    <div class="px-3 py-1.5 rounded-lg bg-white border border-sky-200 font-medium transition-all">無</div>
                                 </label>
                                 <label class="custom-option-blue cursor-pointer">
-                                    <input type="checkbox" class="tx-item hidden" value="放療">
-                                    <div class="px-2 py-1 rounded-lg bg-white border border-sky-200">放療</div>
+                                    <input type="checkbox" class="tx-item hidden" value="手術" onchange="handleTreatmentChange(this)">
+                                    <div class="px-3 py-1.5 rounded-lg bg-white border border-sky-200 font-medium transition-all">手術</div>
                                 </label>
                                 <label class="custom-option-blue cursor-pointer">
-                                    <input type="checkbox" class="tx-item hidden" value="化療">
-                                    <div class="px-2 py-1 rounded-lg bg-white border border-sky-200">化療</div>
+                                    <input type="checkbox" class="tx-item hidden" value="放療" onchange="handleTreatmentChange(this)">
+                                    <div class="px-3 py-1.5 rounded-lg bg-white border border-sky-200 font-medium transition-all">放療</div>
+                                </label>
+                                <label class="custom-option-blue cursor-pointer">
+                                    <input type="checkbox" class="tx-item hidden" value="化療" onchange="handleTreatmentChange(this)">
+                                    <div class="px-3 py-1.5 rounded-lg bg-white border border-sky-200 font-medium transition-all">化療</div>
+                                </label>
+                                <label class="custom-option-blue cursor-pointer">
+                                    <input type="checkbox" id="tx-other" class="tx-item hidden" value="其他" onchange="handleTreatmentChange(this)">
+                                    <div class="px-3 py-1.5 rounded-lg bg-white border border-sky-200 font-medium transition-all">其他</div>
                                 </label>
                             </div>
+                            <input type="text" id="tx-other-input" placeholder="請輸入治療方式其他補充說明..." class="hidden mt-2 w-full px-3 py-1.5 text-xs rounded-lg bg-white border border-sky-200 focus:border-sky-400 outline-none">
                         </div>
                     </div>
 
@@ -1008,27 +1020,27 @@
                         </h4>
                         <p id="clinical-advice" class="text-sm text-slate-700 leading-relaxed font-medium">
                             目前不需要介入，但在治療過程中需定期再進行評估。
-                        </p>
-                        
-                        <div class="mt-3 pt-3 border-t border-slate-100">
-                            <label class="block text-xs font-bold text-slate-500 mb-1">📝 個別化營養介入紀錄 / 備註：</label>
-                            <textarea id="custom-notes" rows="2" placeholder="可輸入熱量蛋白質目標、管灌配方建議或衛教重點..." class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:border-rose-400 outline-none"></textarea>
+                <!-- 右側：PG-SGA 總分歷次變化趨勢（折線圖） -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white/85 p-5 rounded-3xl border border-slate-100 shadow-sm flex flex-col">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h4 class="text-sm sm:text-base font-black text-slate-800 flex items-center gap-2">
+                                <i data-lucide="trending-up" class="w-5 h-5 text-rose-500"></i>
+                                PG-SGA 總分歷次變化趨勢
+                            </h4>
+                            <span id="trend-status-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                                尚未輸入病歷號
+                            </span>
                         </div>
-                    </div>
-                </div>
-
-                <!-- 右側：Chart.js 雷達圖與分佈圖 -->
-                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="bg-white/80 p-4 rounded-3xl border border-slate-100 flex flex-col items-center justify-center">
-                        <h4 class="text-xs font-bold text-slate-500 mb-2">各項構面得分分佈 (長條圖)</h4>
-                        <div class="w-full h-56">
-                            <canvas id="barChart"></canvas>
+                        <div class="relative w-full h-64 sm:h-72">
+                            <canvas id="trendChart"></canvas>
+                            <div id="trend-overlay-msg" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-white/90 rounded-2xl text-center px-4">
+                                <i data-lucide="activity" class="w-8 h-8 text-slate-300 mb-2"></i>
+                                <p id="trend-overlay-text" class="text-sm font-bold text-slate-500">尚無 PG-SGA 評估紀錄</p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="bg-white/80 p-4 rounded-3xl border border-slate-100 flex flex-col items-center justify-center">
-                        <h4 class="text-xs font-bold text-slate-500 mb-2">營養風險指標雷達圖</h4>
-                        <div class="w-full h-56">
-                            <canvas id="radarChart"></canvas>
+                        <div id="trend-note" class="mt-3 text-xs text-slate-500 text-center bg-slate-50/80 py-2 px-3 rounded-xl border border-slate-100">
+                            輸入病歷號後，系統將自動讀取 Google 試算表歷史紀錄並繪製趨勢折線圖。
                         </div>
                     </div>
                 </div>
@@ -1115,8 +1127,10 @@
     <script>
         lucide.createIcons();
 
-        let barChartInstance = null;
-        let radarChartInstance = null;
+        let trendChartInstance = null;
+        let patientHistoryRecords = [];
+        let historyFetchStatus = 'idle'; // 'idle' | 'loading' | 'loaded' | 'error'
+        let fetchHistoryTimer = null;
         let subDScores = { fat: 0, muscle: 0, fluid: 0 };
         let currentStageMode = 'inpatient';
 
@@ -1176,6 +1190,26 @@
             const selectedSourceEl = document.querySelector('input[name="patient-source"]:checked');
             const patientSource = selectedSourceEl ? selectedSourceEl.value : '';
 
+            const selectedStageEl = document.querySelector('input[name="stage"]:checked');
+            const stageVal = selectedStageEl ? selectedStageEl.value : '';
+            const stageOtherVal = stageVal === '其他' ? document.getElementById('stage-other-input').value.trim() : '';
+
+            const selectedTxEls = Array.from(document.querySelectorAll('.tx-item:checked'));
+            const txVal = selectedTxEls.map(el => el.value).join('、');
+            const txOtherVal = selectedTxEls.some(el => el.value === '其他') ? document.getElementById('tx-other-input').value.trim() : '';
+
+            // 取得 A3 症狀選項文字、疼痛部位、其他症狀說明
+            const a3NoneChecked = document.getElementById('a3-none').checked;
+            const checkedA3Els = Array.from(document.querySelectorAll('.a3-item:checked'));
+            let a3SymptomsText = '';
+            if (a3NoneChecked) {
+                a3SymptomsText = '沒有問題';
+            } else if (checkedA3Els.length > 0) {
+                a3SymptomsText = checkedA3Els.map(el => el.value).join('、');
+            }
+            const a3PainSite = document.getElementById('a3-pain').checked ? document.getElementById('pain-site').value.trim() : '';
+            const a3OtherSymptom = document.getElementById('a3-other').checked ? document.getElementById('other-symptom').value.trim() : '';
+
             const payload = {
                 timepoint: timepoint,
                 pId: document.getElementById('p-id').value,
@@ -1185,14 +1219,24 @@
                 pGender: document.getElementById('p-gender').value,
                 pAge: document.getElementById('p-age').value,
                 pCancer: document.getElementById('p-cancer').value,
+                stage: stageVal,
+                stageOther: stageOtherVal,
+                treatment: txVal,
+                treatmentOther: txOtherVal,
                 height: document.getElementById('w-height').value,
                 weight: document.getElementById('w-current').value,
                 bmi: document.getElementById('disp-bmi').textContent,
                 calPct: document.getElementById('cal-pct').value,
                 proPct: document.getElementById('pro-pct').value,
                 scoreA1: parseInt(document.getElementById('score-a1').textContent),
-                scoreA2: parseInt(document.getElementById('score-a2').textContent),
+                scoreA2: (() => {
+                    const txt = document.getElementById('score-a2').textContent;
+                    return txt === '尚未評估' ? 0 : parseInt(txt, 10);
+                })(),
                 scoreA3: parseInt(document.getElementById('score-a3').textContent),
+                a3Symptoms: a3SymptomsText,
+                a3PainSite: a3PainSite,
+                a3OtherSymptom: a3OtherSymptom,
                 scoreA4: parseInt(document.getElementById('score-a4').textContent),
                 totalA: parseInt(document.getElementById('summary-a').textContent),
                 scoreB: parseInt(document.getElementById('score-b').textContent),
@@ -1216,6 +1260,10 @@
                 });
 
                 showToast("🎉 資料已成功同步至 Google 試算表！");
+                // 同步成功後，自動重新讀取該病歷號的歷史紀錄並更新折線圖
+                setTimeout(() => {
+                    fetchPatientHistory();
+                }, 1200);
             } catch (err) {
                 console.error(err);
                 showToast("❌ 同步失敗，請檢查網路或 Apps Script 網址權限！");
@@ -1224,6 +1272,275 @@
                 btn.innerHTML = originalHtml;
                 lucide.createIcons();
             }
+        }
+
+        // 防抖讀取病歷號歷史紀錄
+        function debouncedFetchHistory() {
+            clearTimeout(fetchHistoryTimer);
+            const pId = document.getElementById('p-id').value.trim();
+            if (!pId) {
+                patientHistoryRecords = [];
+                historyFetchStatus = 'idle';
+                renderTrendChart();
+                return;
+            }
+            fetchHistoryTimer = setTimeout(() => {
+                fetchPatientHistory();
+            }, 500);
+        }
+
+        // 向 Google 試算表讀取同一病歷號的歷史 PG-SGA 總分紀錄
+        async function fetchPatientHistory() {
+            const pId = document.getElementById('p-id').value.trim();
+            const isValidDefault = DEFAULT_GAS_URL && !DEFAULT_GAS_URL.includes("請貼上您的網址");
+            const gasUrl = localStorage.getItem('pg_sga_gas_url') || (isValidDefault ? DEFAULT_GAS_URL : "");
+
+            if (!pId) {
+                patientHistoryRecords = [];
+                historyFetchStatus = 'idle';
+                renderTrendChart();
+                return;
+            }
+            if (!gasUrl) {
+                historyFetchStatus = 'error';
+                renderTrendChart();
+                return;
+            }
+
+            historyFetchStatus = 'loading';
+            renderTrendChart();
+
+            try {
+                const url = `${gasUrl}${gasUrl.includes('?') ? '&' : '?'}pId=${encodeURIComponent(pId)}`;
+                const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+                if (!res.ok) throw new Error('Network error');
+                const json = await res.json();
+
+                if (json && json.status === 'success' && Array.isArray(json.records)) {
+                    // 僅保留同一病歷號、去除重複紀錄，並依評估日期與時間由舊到新排序
+                    const seen = new Set();
+                    const cleaned = [];
+                    json.records.forEach(r => {
+                        if (String(r.pId || '').trim() !== pId) return;
+                        const ts = new Date(r.timestamp);
+                        const timeVal = isNaN(ts.getTime()) ? 0 : ts.getTime();
+                        const scoreVal = Number(r.grandTotal);
+                        if (isNaN(scoreVal)) return;
+                        const key = `${r.timestamp}|${r.timepoint}|${scoreVal}`;
+                        if (seen.has(key)) return;
+                        seen.add(key);
+                        cleaned.push({
+                            timestamp: r.timestamp,
+                            timeVal: timeVal,
+                            dateLabel: formatShortDate(r.timestamp),
+                            timepoint: r.timepoint || '',
+                            grandTotal: scoreVal,
+                            isUnsynced: false
+                        });
+                    });
+                    cleaned.sort((a, b) => a.timeVal - b.timeVal);
+                    patientHistoryRecords = cleaned;
+                    historyFetchStatus = 'loaded';
+                } else {
+                    historyFetchStatus = 'error';
+                }
+            } catch (err) {
+                console.warn('無法讀取 Google 試算表歷史資料（可能是 CORS 限制或 Apps Script doGet 尚未部署）：', err.message);
+                historyFetchStatus = 'error';
+            }
+            renderTrendChart();
+        }
+
+        function formatShortDate(raw) {
+            if (!raw) return '未記錄';
+            const d = new Date(raw);
+            if (!isNaN(d.getTime())) {
+                const mm = String(d.getMonth() + 1).padStart(2, '0');
+                const dd = String(d.getDate()).padStart(2, '0');
+                return `${d.getFullYear()}/${mm}/${dd}`;
+            }
+            return String(raw).split(' ')[0];
+        }
+
+        // 自訂 Chart.js 外掛：在每個資料點上方顯示 PG-SGA 總分
+        const pointValueLabelPlugin = {
+            id: 'pointValueLabel',
+            afterDatasetsDraw(chart) {
+                const { ctx } = chart;
+                chart.data.datasets.forEach((dataset, i) => {
+                    const meta = chart.getDatasetMeta(i);
+                    if (meta.hidden) return;
+                    meta.data.forEach((point, idx) => {
+                        const val = dataset.data[idx];
+                        if (val === undefined || val === null) return;
+                        ctx.save();
+                        ctx.font = 'bold 12px "Poppins", "Noto Sans TC", sans-serif';
+                        ctx.fillStyle = '#be123c';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'bottom';
+                        ctx.fillText(`${val}`, point.x, point.y - 8);
+                        ctx.restore();
+                    });
+                });
+            }
+        };
+
+        function updateCharts() {
+            renderTrendChart();
+        }
+
+        function renderTrendChart() {
+            const canvas = document.getElementById('trendChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const overlay = document.getElementById('trend-overlay-msg');
+            const overlayText = document.getElementById('trend-overlay-text');
+            const statusBadge = document.getElementById('trend-status-badge');
+            const trendNote = document.getElementById('trend-note');
+
+            const pId = document.getElementById('p-id').value.trim();
+            const currentScore = parseInt(document.getElementById('total-score-display').textContent, 10);
+            const hasCurrentAssessment = !isNaN(currentScore);
+            const currentTimepoint = document.getElementById('p-timepoint').value || 'T1';
+            const today = new Date();
+            const todayLabel = `${today.getFullYear()}/${String(today.getMonth() + 1).padStart(2, '0')}/${String(today.getDate()).padStart(2, '0')}`;
+
+            let chartRecords = [];
+
+            if (historyFetchStatus === 'loading') {
+                overlay.classList.remove('hidden');
+                overlayText.textContent = '正在讀取 Google 試算表歷史資料...';
+                statusBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-700';
+                statusBadge.textContent = '讀取中...';
+                trendNote.textContent = '正在查詢此病歷號的歷次 PG-SGA 評估紀錄...';
+            } else if (historyFetchStatus === 'error') {
+                overlay.classList.remove('hidden');
+                overlayText.textContent = '歷史資料讀取失敗，請確認連線';
+                statusBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700';
+                statusBadge.textContent = '連線異常';
+                trendNote.textContent = '無法從 Google 試算表讀取歷史資料，請確認網路與 Apps Script 部署權限。';
+            } else if (patientHistoryRecords.length >= 2) {
+                overlay.classList.add('hidden');
+                chartRecords = patientHistoryRecords;
+                const prev = chartRecords[chartRecords.length - 2].grandTotal;
+                const latest = chartRecords[chartRecords.length - 1].grandTotal;
+                if (latest < prev) {
+                    statusBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
+                    statusBadge.textContent = `分數下降 (${prev} → ${latest})`;
+                    trendNote.textContent = 'PG-SGA 分數下降：代表營養相關問題負擔可能減少。';
+                } else if (latest > prev) {
+                    statusBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700';
+                    statusBadge.textContent = `分數上升 (${prev} → ${latest})`;
+                    trendNote.textContent = 'PG-SGA 分數上升：代表營養相關問題負擔可能增加。';
+                } else {
+                    statusBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700';
+                    statusBadge.textContent = `分數持平 (${latest})`;
+                    trendNote.textContent = 'PG-SGA 分數持平：代表評估分數沒有變化。';
+                }
+            } else if (patientHistoryRecords.length === 1) {
+                overlay.classList.add('hidden');
+                chartRecords = patientHistoryRecords;
+                statusBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700';
+                statusBadge.textContent = '僅有 1 筆紀錄';
+                trendNote.textContent = '目前僅有一次評估紀錄，尚無法呈現變化趨勢。';
+            } else if (hasCurrentAssessment && pId) {
+                overlay.classList.add('hidden');
+                chartRecords = [{
+                    dateLabel: todayLabel,
+                    timepoint: currentTimepoint,
+                    grandTotal: currentScore,
+                    isUnsynced: true
+                }];
+                statusBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700';
+                statusBadge.textContent = '尚未同步';
+                trendNote.textContent = '目前尚無歷史紀錄，暫以本次評估結果顯示（尚未同步至 Google 試算表）。';
+            } else if (!pId && hasCurrentAssessment) {
+                overlay.classList.add('hidden');
+                chartRecords = [{
+                    dateLabel: todayLabel,
+                    timepoint: currentTimepoint,
+                    grandTotal: currentScore,
+                    isUnsynced: true
+                }];
+                statusBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
+                statusBadge.textContent = '尚未同步';
+                trendNote.textContent = '輸入病歷號後，系統將自動讀取 Google 試算表歷史紀錄並繪製趨勢折線圖。';
+            } else {
+                overlay.classList.remove('hidden');
+                overlayText.textContent = '尚無 PG-SGA 評估紀錄';
+                statusBadge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
+                statusBadge.textContent = '尚無資料';
+                trendNote.textContent = '尚無 PG-SGA 評估紀錄。';
+            }
+
+            const labels = chartRecords.map(r => r.dateLabel);
+            const dataValues = chartRecords.map(r => r.grandTotal);
+            const maxVal = dataValues.length > 0 ? Math.max(...dataValues, 5) : 5;
+
+            if (trendChartInstance) {
+                trendChartInstance.destroy();
+            }
+
+            trendChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'PG-SGA 總分',
+                        data: dataValues,
+                        borderColor: '#f43f5e',
+                        backgroundColor: 'rgba(244, 63, 94, 0.12)',
+                        pointBackgroundColor: chartRecords.map(r => r.isUnsynced ? '#f59e0b' : '#f43f5e'),
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        borderWidth: 3,
+                        tension: 0.2,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.92)',
+                            padding: 10,
+                            cornerRadius: 10,
+                            callbacks: {
+                                title: (items) => {
+                                    const rec = chartRecords[items[0].dataIndex];
+                                    return `評估日期：${rec.dateLabel}`;
+                                },
+                                label: (item) => {
+                                    const rec = chartRecords[item.dataIndex];
+                                    const lines = [
+                                        `評估階段：${rec.timepoint || '未標註'}`,
+                                        `PG-SGA 總分：${rec.grandTotal} 分`
+                                    ];
+                                    if (rec.isUnsynced) lines.push('狀態：尚未同步');
+                                    return lines;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: '評估日期', font: { size: 11, weight: 'bold' } },
+                            grid: { display: false }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            suggestedMax: Math.ceil(maxVal + 2),
+                            title: { display: true, text: 'PG-SGA 總分', font: { size: 11, weight: 'bold' } },
+                            ticks: { stepSize: 1 }
+                        }
+                    }
+                },
+                plugins: [pointValueLabelPlugin]
+            });
         }
 
         function setStage(stage) {
@@ -1267,6 +1584,40 @@
                 document.querySelectorAll('input[name="patient-source"]').forEach(el => {
                     if (el !== checkbox) el.checked = false;
                 });
+            }
+        }
+
+        // B項：主要疾病階段 (Stage) 切換「其他」補充說明顯示
+        function handleStageChange() {
+            const selected = document.querySelector('input[name="stage"]:checked');
+            const otherInput = document.getElementById('stage-other-input');
+            if (selected && selected.value === '其他') {
+                otherInput.classList.remove('hidden');
+            } else {
+                otherInput.classList.add('hidden');
+                otherInput.value = '';
+            }
+        }
+
+        // B項：治療方式互斥邏輯（「無」與其他選項互斥）與「其他」補充說明顯示
+        function handleTreatmentChange(checkbox) {
+            const txNone = document.getElementById('tx-none');
+            const txOther = document.getElementById('tx-other');
+            const txOtherInput = document.getElementById('tx-other-input');
+
+            if (checkbox.value === '無' && checkbox.checked) {
+                document.querySelectorAll('.tx-item').forEach(el => {
+                    if (el !== txNone) el.checked = false;
+                });
+            } else if (checkbox.value !== '無' && checkbox.checked) {
+                if (txNone) txNone.checked = false;
+            }
+
+            if (txOther && txOther.checked) {
+                txOtherInput.classList.remove('hidden');
+            } else {
+                txOtherInput.classList.add('hidden');
+                txOtherInput.value = '';
             }
         }
 
@@ -1327,7 +1678,8 @@
                 bmiEl.textContent = '--';
             }
 
-            let autoSubScore = null;
+            let score1m = null;
+            let score6m = null;
 
             const el1m = document.getElementById('disp-1m-pct');
             if (w1m > 0 && curr > 0) {
@@ -1335,11 +1687,11 @@
                 el1m.textContent = pct1m > 0 ? `減少 ${pct1m.toFixed(1)}%` : `增加 ${Math.abs(pct1m).toFixed(1)}%`;
                 el1m.className = pct1m >= 2 ? "font-display font-bold text-sm text-rose-600" : "font-display font-bold text-sm text-emerald-600";
 
-                if (pct1m >= 10) autoSubScore = 4;
-                else if (pct1m >= 5) autoSubScore = 3;
-                else if (pct1m >= 3) autoSubScore = 2;
-                else if (pct1m >= 2) autoSubScore = 1;
-                else autoSubScore = 0;
+                if (pct1m >= 10) score1m = 4;
+                else if (pct1m >= 5) score1m = 3;
+                else if (pct1m >= 3) score1m = 2;
+                else if (pct1m >= 2) score1m = 1;
+                else score1m = 0;
             } else {
                 el1m.textContent = '--';
                 el1m.className = "font-display font-bold text-sm text-slate-700";
@@ -1351,16 +1703,24 @@
                 el6m.textContent = pct6m > 0 ? `減少 ${pct6m.toFixed(1)}%` : `增加 ${Math.abs(pct6m).toFixed(1)}%`;
                 el6m.className = pct6m >= 2 ? "font-display font-bold text-sm text-rose-600" : "font-display font-bold text-sm text-emerald-600";
 
-                if (autoSubScore === null) {
-                    if (pct6m >= 20) autoSubScore = 4;
-                    else if (pct6m >= 10) autoSubScore = 3;
-                    else if (pct6m >= 6) autoSubScore = 2;
-                    else if (pct6m >= 2) autoSubScore = 1;
-                    else autoSubScore = 0;
-                }
+                if (pct6m >= 20) score6m = 4;
+                else if (pct6m >= 10) score6m = 3;
+                else if (pct6m >= 6) score6m = 2;
+                else if (pct6m >= 2) score6m = 1;
+                else score6m = 0;
             } else {
                 el6m.textContent = '--';
                 el6m.className = "font-display font-bold text-sm text-slate-700";
+            }
+
+            // 只比較有效且已計算的分數，取最高分
+            let autoSubScore = null;
+            if (score1m !== null && score6m !== null) {
+                autoSubScore = Math.max(score1m, score6m);
+            } else if (score1m !== null) {
+                autoSubScore = score1m;
+            } else if (score6m !== null) {
+                autoSubScore = score6m;
             }
 
             if (autoSubScore !== null) {
@@ -1368,6 +1728,8 @@
                     if (parseInt(r.value, 10) === autoSubScore) r.checked = true;
                 });
                 document.getElementById('subacute-badge').textContent = `自動判定：${autoSubScore} 分`;
+            } else {
+                document.getElementById('subacute-badge').textContent = '尚無資料';
             }
 
             updateScores();
@@ -1402,13 +1764,33 @@
             const scoreA1 = subacute + acute;
             document.getElementById('score-a1').textContent = scoreA1;
 
-            // A2 總得分 = 項目一(最近幾個月食物攝取量與平常比較) + 項目二(目前進食情況)
+            // A2 總得分 = MAX(項目一:最近幾個月食物攝取量與平常比較, 項目二:目前進食情況)，範圍 0～4 分
             const a2CompareEl = document.querySelector('input[name="a2-compare"]:checked');
             const a2CurrentEl = document.querySelector('input[name="a2-current"]:checked');
-            const a2CompareScore = a2CompareEl ? parseInt(a2CompareEl.dataset.score, 10) : 0;
-            const a2CurrentScore = a2CurrentEl ? parseInt(a2CurrentEl.dataset.score, 10) : 0;
-            const scoreA2 = a2CompareScore + a2CurrentScore;
-            document.getElementById('score-a2').textContent = scoreA2;
+            const a2CompareScore = a2CompareEl ? parseInt(a2CompareEl.dataset.score, 10) : null;
+            const a2CurrentScore = a2CurrentEl ? parseInt(a2CurrentEl.dataset.score, 10) : null;
+
+            let scoreA2 = 0;
+            const scoreA2El = document.getElementById('score-a2');
+            const scoreA2UnitEl = document.getElementById('score-a2-unit');
+
+            if (a2CompareScore !== null && a2CurrentScore !== null) {
+                scoreA2 = Math.max(a2CompareScore, a2CurrentScore);
+                scoreA2El.textContent = scoreA2;
+                if (scoreA2UnitEl) scoreA2UnitEl.classList.remove('hidden');
+            } else if (a2CompareScore !== null) {
+                scoreA2 = a2CompareScore;
+                scoreA2El.textContent = scoreA2;
+                if (scoreA2UnitEl) scoreA2UnitEl.classList.remove('hidden');
+            } else if (a2CurrentScore !== null) {
+                scoreA2 = a2CurrentScore;
+                scoreA2El.textContent = scoreA2;
+                if (scoreA2UnitEl) scoreA2UnitEl.classList.remove('hidden');
+            } else {
+                scoreA2 = 0;
+                scoreA2El.textContent = '尚未評估';
+                if (scoreA2UnitEl) scoreA2UnitEl.classList.add('hidden');
+            }
 
             let scoreA3 = 0;
             const checkedA3 = document.querySelectorAll('.a3-item:checked');
@@ -1498,76 +1880,6 @@
                 floatGrade.className = "hidden sm:inline-block text-xs font-bold px-3 py-1 rounded-full bg-rose-500/30 text-rose-300 border border-rose-500/50";
                 floatDot.className = "w-3.5 h-3.5 rounded-full bg-rose-500 animate-ping";
                 document.getElementById('tier-3').className = "p-3.5 rounded-2xl border-2 border-rose-600 bg-rose-50 shadow-md scale-[1.02] transition-all";
-            }
-        }
-
-        function updateCharts(a1, a2, a3, a4, b, c, d) {
-            const barCtx = document.getElementById('barChart').getContext('2d');
-            const radarCtx = document.getElementById('radarChart').getContext('2d');
-
-            const labels = ['A1體重', 'A2攝食', 'A3症狀', 'A4活動', 'B疾病', 'C壓力', 'D體檢'];
-            const dataValues = [a1, a2, a3, a4, b, c, d];
-
-            if (barChartInstance) {
-                barChartInstance.data.datasets[0].data = dataValues;
-                barChartInstance.update();
-            } else {
-                barChartInstance = new Chart(barCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: labels,
-                        datasets: [{
-                            label: '各項得分',
-                            data: dataValues,
-                            backgroundColor: [
-                                'rgba(255, 99, 132, 0.8)',
-                                'rgba(255, 159, 64, 0.8)',
-                                'rgba(16, 185, 129, 0.8)',
-                                'rgba(99, 102, 241, 0.8)',
-                                'rgba(14, 165, 233, 0.8)',
-                                'rgba(217, 70, 239, 0.8)',
-                                'rgba(139, 92, 246, 0.8)'
-                            ],
-                            borderRadius: 8
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: {
-                            y: { beginAtZero: true, ticks: { stepSize: 1 } }
-                        }
-                    }
-                });
-            }
-
-            if (radarChartInstance) {
-                radarChartInstance.data.datasets[0].data = [a1 + a2, a3, a4, b, c, d];
-                radarChartInstance.update();
-            } else {
-                radarChartInstance = new Chart(radarCtx, {
-                    type: 'radar',
-                    data: {
-                        labels: ['體重與攝食', '腸胃症狀', '活動力', '疾病需求', '代謝壓力', '身體檢查'],
-                        datasets: [{
-                            label: '風險分佈',
-                            data: [a1 + a2, a3, a4, b, c, d],
-                            backgroundColor: 'rgba(244, 63, 94, 0.25)',
-                            borderColor: 'rgb(244, 63, 94)',
-                            pointBackgroundColor: 'rgb(244, 63, 94)',
-                            borderWidth: 2
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: {
-                            r: { beginAtZero: true, ticks: { display: false } }
-                        }
-                    }
-                });
             }
         }
 
@@ -1725,6 +2037,14 @@
             const selectedSourceEl = document.querySelector('input[name="patient-source"]:checked');
             const pSource = selectedSourceEl ? selectedSourceEl.value : '未填寫';
             const visitDate = document.getElementById('p-visit-date').value || '未填寫';
+            const selectedStageEl = document.querySelector('input[name="stage"]:checked');
+            const stageVal = selectedStageEl ? selectedStageEl.value : '未填寫';
+            const stageOtherVal = (stageVal === '其他' && document.getElementById('stage-other-input').value.trim())
+                ? `（${document.getElementById('stage-other-input').value.trim()}）` : '';
+            const selectedTxEls = Array.from(document.querySelectorAll('.tx-item:checked'));
+            const txVal = selectedTxEls.length > 0 ? selectedTxEls.map(el => el.value).join('、') : '未填寫';
+            const txOtherVal = (selectedTxEls.some(el => el.value === '其他') && document.getElementById('tx-other-input').value.trim())
+                ? `（${document.getElementById('tx-other-input').value.trim()}）` : '';
             const total = document.getElementById('total-score-display').textContent;
             const grade = document.getElementById('sga-grade-badge').textContent.trim();
             const advice = document.getElementById('clinical-advice').textContent.trim();
@@ -1733,10 +2053,11 @@
             const reportText = `【PG-SGA 癌症病人整體營養評估報告】
 病歷號：${pId} ｜ 姓名：${pName} ｜ 年齡：${pAge}歲
 病人來源：${pSource} ｜ 訪視日期：${visitDate}
-癌別診斷：${pCancer}
+癌別診斷：${pCancer} ｜ 主要疾病階段：${stageVal}${stageOtherVal}
+治療方式：${txVal}${txOtherVal}
 ----------------------------------------
 • A1 體重變化得分：${document.getElementById('score-a1').textContent} 分
-• A2 攝食情況得分：${document.getElementById('score-a2').textContent} 分
+• A2 攝食情況得分：${document.getElementById('score-a2').textContent === '尚未評估' ? '尚未評估' : document.getElementById('score-a2').textContent + ' 分'}
 • A3 腸胃症狀得分：${document.getElementById('score-a3').textContent} 分
 • A4 活動功能得分：${document.getElementById('score-a4').textContent} 分
 • B 疾病需求得分：${document.getElementById('score-b').textContent} 分
@@ -1761,6 +2082,9 @@ ${notes ? `★ 個別化備註：${notes}` : ''}`;
         function resetForm() {
             document.querySelectorAll('input[type="text"], input[type="number"], input[type="date"], textarea').forEach(el => el.value = '');
             document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
+            document.querySelectorAll('input[name="stage"]').forEach(el => el.checked = false);
+            document.getElementById('stage-other-input').classList.add('hidden');
+            document.getElementById('tx-other-input').classList.add('hidden');
             document.querySelectorAll('input[name="a2-compare"], input[name="a2-current"]').forEach(el => el.checked = false);
             document.querySelector('.b-item').checked = true;
             document.querySelector('input[name="subacute"][value="0"]').checked = true;
@@ -1772,7 +2096,7 @@ ${notes ? `★ 個別化備註：${notes}` : ''}`;
             document.getElementById('disp-bmi').textContent = '--';
             document.getElementById('disp-1m-pct').textContent = '--';
             document.getElementById('disp-6m-pct').textContent = '--';
-            document.getElementById('subacute-badge').textContent = '自動判定：0 分';
+            document.getElementById('subacute-badge').textContent = '尚無資料';
             updateScores();
             showToast("表單已重置為預設狀態");
         }
